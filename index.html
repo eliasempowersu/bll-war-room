@@ -75,14 +75,21 @@
     .month-opt .mo-tag{font:700 9px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;padding:4px 7px;border-radius:20px;border:1px solid var(--lime);color:var(--lime);white-space:nowrap}
     .month-opt .mo-tag.final{border-color:var(--gold);color:var(--gold)}
     .month-opt.sel{background:var(--cyan-dim)}
-    .snapshot-banner{border:1px solid #6b551f;background:#221c0e;border-radius:12px;padding:13px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
-    .snapshot-banner strong{color:var(--gold);font:700 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
-    .snapshot-banner span{color:var(--text);font-size:14px;line-height:1.4}
+    .snapshot-banner{border:0;background:transparent;padding:0 0 10px;margin:0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:flex-end}
+    .snapshot-banner>div{display:none}
     .back-live{border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:7px;padding:8px 12px;cursor:pointer;font:700 10px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;white-space:nowrap}
     .back-live:hover,.back-live:focus-visible{background:#2c240d;outline:none}
     .pulse{width:16px;height:16px;border-radius:50%;background:var(--lime);box-shadow:0 0 9px rgba(57,218,136,.9),0 0 0 7px rgba(57,218,136,.07);animation:pulseGlow 2.2s ease-in-out infinite}
     @keyframes pulseGlow{0%,100%{box-shadow:0 0 9px rgba(57,218,136,.9),0 0 0 7px rgba(57,218,136,.07)}50%{box-shadow:0 0 12px rgba(57,218,136,1),0 0 0 11px rgba(57,218,136,.13)}}
     .updated-line{margin:14px 2px 0;color:var(--muted);font:500 11px/1.5 "IBM Plex Mono",monospace;letter-spacing:.06em}
+    /* Source strip — thin rule with a status dot per data source */
+    .source-strip{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:10px 2px 0;padding-top:10px;border-top:1px solid var(--line);font:500 10.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.07em;color:var(--muted)}
+    .src{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+    .src-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+    .src-dot.ok{background:var(--lime);box-shadow:0 0 6px rgba(57,218,136,.7)}
+    .src-dot.blocked{background:var(--amber);box-shadow:0 0 6px rgba(255,118,38,.7)}
+    .src .src-name{font-weight:600;color:var(--text);letter-spacing:.1em}
+    .src.blocked{color:var(--amber)}
     /* Tabs */
     .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
     .tab{flex:1;border:1px solid var(--line);background:var(--panel);padding:12px;border-radius:9px;cursor:pointer;font:600 12px/1 "IBM Plex Mono",monospace;letter-spacing:.13em;color:var(--muted)}
@@ -202,18 +209,57 @@
     .rep-units small{display:block;font:600 8.5px/1.2 "IBM Plex Mono",monospace;letter-spacing:.13em;color:var(--muted);margin-top:4px}
     .rep-total{text-align:right;font:600 15px/1 "IBM Plex Mono",monospace;align-self:center}
     /* Activity table */
-    .act-row{display:grid;grid-template-columns:1.05fr repeat(6,.62fr);gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+    .act-row{display:grid;grid-template-columns:1.05fr repeat(6,.62fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
     .act-row:last-child{border-bottom:0}
     .act-row>span:not(.act-name){text-align:right;font:600 14px/1 "IBM Plex Mono",monospace;color:var(--muted)}
     .act-head{padding:2px 0 10px}
     .act-head>span{font-size:9.5px!important;letter-spacing:.07em}
     .act-name{font-size:17px;font-weight:700}
     .act-row.calls-only{grid-template-columns:1.05fr .62fr .62fr}
-    .act-totals{display:flex;flex-wrap:wrap;gap:8px 34px;margin:0 0 6px}
-    .act-totals .glance-line{margin-top:0}
+    .act-totals{display:flex;flex-wrap:wrap;gap:8px 30px;margin:0 0 10px;background:var(--cyan-dim);border:1px solid #1d4a68;border-radius:10px;padding:11px 14px}
+    .act-totals .glance-line{margin-top:0;color:#8fc7e8}
+    .act-totals .glance-line strong{color:#fff;font-size:15px}
     .act-row.team{border-top:2px solid var(--line)}
     .act-row.team>span:not(.act-name){color:var(--text)}
     .act-row.team .act-name{color:var(--lime)}
+    /* Sold Units — rank medal dots + per-person team colors */
+    .rank-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+    .dot-1{background:var(--gold);box-shadow:0 0 6px rgba(245,184,61,.7)}
+    .dot-2{background:#c7d0dc}
+    .dot-3{background:#d08a4e}
+    .rep-david strong,.rep-david .rep-units{color:var(--blue)}
+    .rep-justin strong,.rep-justin .rep-units{color:var(--lime)}
+    .rep-pirooz strong,.rep-pirooz .rep-units{color:var(--amber)}
+    /* Used tab — thin by-make strip (sits under the Health Report) */
+    .used-make-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .mini-make{padding:13px 14px;display:flex;flex-direction:column}
+    .mini-make::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--line)}
+    .mini-make.inv-bmw::before{background:#2e9be6}
+    .mini-make.inv-benz::before{background:#3ecf6f}
+    .mini-make.inv-volvo::before{background:linear-gradient(180deg,#eef1f6 0,#454c58 26%,#05070a 62%,#05070a 100%)}
+    .mini-make .inv-badge{width:26px;height:26px}
+    .mini-make .inv-badge-wide{width:29px;height:20px;margin-top:3px}
+    .mini-name{font-size:15px;font-weight:700;margin:8px 0 0;line-height:1.15}
+    .mini-make.inv-bmw .mini-name{color:var(--red)}
+    .mini-make.inv-benz .mini-name{color:var(--lime)}
+    .mini-make.inv-volvo .mini-name{color:var(--amber)}
+    .mini-num{font-size:30px;font-weight:700;line-height:1;letter-spacing:-.03em;margin:6px 0 4px}
+    .cpo-line{display:block;color:var(--muted);font:600 10.5px/1.35 "IBM Plex Mono",monospace;letter-spacing:.05em}
+    /* Snapshot — sold by make, four colorful sections like the New inventory tab */
+    .snap-make-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .snap-make{padding:15px 14px}
+    .snap-make .inv-badge{width:30px;height:30px}
+    .snap-make .inv-badge-wide{width:33px;height:23px;margin-top:3px}
+    .snap-make-name{font-size:16px;font-weight:700;margin:9px 0 8px;line-height:1.15}
+    .snap-make.inv-bmw .snap-make-name{color:var(--red)}
+    .snap-make.inv-benz .snap-make-name{color:var(--lime)}
+    .snap-make.inv-volvo .snap-make-name{color:var(--amber)}
+    .snap-make-line{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+    .snap-make-line .k{color:var(--muted);font:600 10px/1.3 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+    .snap-make-line .v{font:600 13.5px/1.3 "IBM Plex Mono",monospace;text-align:right;white-space:nowrap}
+    .check-line{margin:12px 2px 0;color:var(--muted);font-size:14.5px;line-height:1.45}
+    .check-line strong{color:var(--text)}
+    @media(max-width:620px){.used-make-row,.snap-make-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mini-num{font-size:26px}}
     @media (max-width:980px){.span-7,.span-5,.span-4{grid-column:span 12}}
     @media(max-width:820px){.health-grid{grid-template-columns:repeat(3,1fr)}}
     @media(max-width:620px){
@@ -517,7 +563,7 @@
         <button type="button" class="month-btn" id="monthBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select month: Live December 2026, or a final month snapshot"><span class="pulse" aria-hidden="true"></span><span id="monthBtnLabel">LIVE</span><span class="chev" aria-hidden="true">▾</span></button>
         <div class="month-menu" id="monthMenu" role="listbox" aria-label="Month snapshots">
           <button type="button" class="month-opt sel" data-month="live" role="option" aria-selected="true"><span><span class="mo-name">December 2026</span><span class="mo-sub">Current month · Day 3 of 27</span></span><span class="mo-tag">LIVE</span></button>
-          <button type="button" class="month-opt" data-month="nov" role="option" aria-selected="false"><span><span class="mo-name">November 2026</span><span class="mo-sub">Month-end final · 24 units · $107,077</span></span><span class="mo-tag final">FINAL</span></button>
+          <button type="button" class="month-opt" data-month="nov" role="option" aria-selected="false"><span><span class="mo-name">November 2026</span><span class="mo-sub">Nov 26 final snap · 23 units · $106,327</span></span><span class="mo-tag final">FINAL</span></button>
           <button type="button" class="month-opt" data-month="oct" role="option" aria-selected="false"><span><span class="mo-name">October 2026</span><span class="mo-sub">Month-end final · 28 units · $156,427</span></span><span class="mo-tag final">FINAL</span></button>
         </div>
       </div>
@@ -565,7 +611,12 @@
         </article>
       </div>
       <p class="glance-line">Deals working<strong>0</strong></p>
-      <p class="updated-line">SALES LOG — DECEMBER 2026 LUX LYN - SALES LOG, READ DEC 3, 2026, COVERING DEC 1-3, 2026 MTD - ELEADS ACTIVITY AND LEADS — DEC 1-3, 2026, PULLED DEC 3 - PURPLE CLOUD CALLS/TEXTS MTD — DEC 1-2, 2026, PULLED DEC 2 (CARRIED FORWARD: SIGN-IN CODE BLOCKED DEC 3) - DEALERSLINK INVENTORY AND USED HEALTH REPORT — PULLED DEC 3</p>
+      <p class="updated-line">Updated Dec 3, 2026</p>
+      <div class="source-strip" role="list" aria-label="Data sources for this update">
+        <span class="src" role="listitem"><span class="src-dot ok" aria-hidden="true"></span><span class="src-name">EL</span> eLEADS · Dec 3</span>
+        <span class="src" role="listitem"><span class="src-dot ok" aria-hidden="true"></span><span class="src-name">DL</span> DealersLink · Dec 3</span>
+        <span class="src blocked" role="listitem"><span class="src-dot blocked" aria-hidden="true"></span><span class="src-name">PC</span> Purple Cloud · Dec 1–2 · code blocked</span>
+      </div>
     </section>
 
     <section id="new" class="view">
@@ -652,24 +703,6 @@
           <p class="glance-line">Oldest in stock - LLB4039 - 2026 BMW XM Label - DealersLink Dec 3<strong>474 days</strong></p>
         </article>
         <article class="card card-pad span-12">
-          <div class="card-head"><div><span class="section-label">Inventory · by make</span><h2 class="card-title">Used Inventory By Make</h2></div><span class="tap">DEALERSLINK - DEC 3</span></div>
-          <table class="health-table">
-            <thead><tr><th scope="col">Make</th><th scope="col">Units</th></tr></thead>
-            <tbody>
-              <tr><td>BMW</td><td>19</td></tr>
-              <tr><td>Mercedes-Benz</td><td>12</td></tr>
-              <tr><td>Volvo</td><td>8</td></tr>
-              <tr><td>Toyota</td><td>3</td></tr>
-              <tr><td>Acura</td><td>1</td></tr>
-              <tr><td>Genesis</td><td>1</td></tr>
-              <tr><td>GMC</td><td>1</td></tr>
-              <tr><td>Kia</td><td>1</td></tr>
-              <tr><td>Porsche</td><td>1</td></tr>
-              <tr class="total"><td>All used units</td><td>47</td></tr>
-            </tbody>
-          </table>
-        </article>
-        <article class="card card-pad span-12">
           <div class="card-head"><div><span class="section-label">Inventory · age &amp; investment</span><h2 class="card-title">USED HEALTH REPORT - DEC 3, 2026</h2></div><span class="tap">DEALERSLINK - DEC 3</span></div>
           <table class="health-table">
             <thead><tr><th scope="col">Age</th><th scope="col">Units</th><th scope="col">Avg investment</th><th scope="col">Total investment</th></tr></thead>
@@ -682,6 +715,30 @@
           </table>
           <p class="footnote" style="margin:12px 0 0">Health Report counted 49 units vs 47 Used For Sale — the Health Report includes 2 Wholesale/Auction Only units. Source: DealersLink, pulled Dec 3, 2026.</p>
         </article>
+        <div class="used-make-row" aria-label="Used inventory by make — DealersLink, Dec 3">
+          <article class="card mini-make inv-bmw">
+            <svg class="inv-badge" viewBox="0 0 40 40" role="img" aria-label="BMW"><circle cx="20" cy="20" r="18.5" fill="#0d1015" stroke="#4a5568" stroke-width="1.5"/><circle cx="20" cy="20" r="11" fill="#eef1f6"/><path d="M20 20 L20 9 A11 11 0 0 1 31 20 Z" fill="#2e9be6"/><path d="M20 20 L20 31 A11 11 0 0 1 9 20 Z" fill="#2e9be6"/><circle cx="20" cy="20" r="11" fill="none" stroke="#4a5568" stroke-width="1"/><text x="11.5" y="10.5" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6" font-weight="600" fill="#dfe6f2">B</text><text x="20" y="8" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6" font-weight="600" fill="#dfe6f2">M</text><text x="28.5" y="10.5" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6" font-weight="600" fill="#dfe6f2">W</text></svg>
+            <h3 class="mini-name">Used BMW</h3>
+            <div class="mini-num">19</div>
+            <span class="cpo-line">CPO split in DealersLink</span>
+          </article>
+          <article class="card mini-make inv-benz">
+            <svg class="inv-badge" viewBox="0 0 40 40" role="img" aria-label="Mercedes-Benz"><circle cx="20" cy="20" r="18" fill="#0d1014" stroke="#a7b2bd" stroke-width="2.2"/><g stroke="#d9e1e8" stroke-width="1.6" stroke-linejoin="round" fill="none"><path d="M20 4 L20 20 M20 20 L6.5 30 M20 20 L33.5 30"/></g><circle cx="20" cy="20" r="2.2" fill="#d9e1e8"/></svg>
+            <h3 class="mini-name">Used Mercedes</h3>
+            <div class="mini-num">12</div>
+          </article>
+          <article class="card mini-make inv-volvo">
+            <svg class="inv-badge" viewBox="0 0 40 40" role="img" aria-label="Volvo"><circle cx="18" cy="22" r="13" fill="#0a0c10" stroke="#a7b2bd" stroke-width="2.2"/><g stroke="#a7b2bd" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="23.5" y1="16.5" x2="34" y2="6"/><path d="M28.6 5.4 L34.6 5.4 L34.6 11.4"/></g><rect x="5" y="18.4" width="26" height="7.4" fill="#a7b2bd"/><text x="18" y="24.4" text-anchor="middle" font-family="IBM Plex Sans Condensed,sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.1" fill="#0a0e13">VOLVO</text></svg>
+            <h3 class="mini-name">Used Volvo</h3>
+            <div class="mini-num">8</div>
+          </article>
+          <article class="card mini-make inv-other">
+            <span class="inv-logo"><img src="assets/berglund-luxury-logo.jpg" alt="Berglund Luxury Lynchburg" width="1500" height="525"></span>
+            <h3 class="mini-name">Other</h3>
+            <div class="mini-num">8</div>
+            <span class="cpo-line">Toyota 3 · Acura 1 · Genesis 1 · GMC 1 · Kia 1 · Porsche 1</span>
+          </article>
+        </div>
         <article class="card card-pad span-12">
           <div class="card-head"><div><span class="section-label">Used-car deals</span><h2 class="card-title">Every used deal · front &amp; back</h2></div><span class="tap">SALES LOG - DEC 3</span></div>
           <div class="deal-list">
@@ -696,11 +753,11 @@
     <section id="team" class="view">
       <div class="split-grid">
         <article class="card card-pad span-12">
-          <div class="card-head"><div><span class="section-label">Sold Units · ranked by total gross</span><h2 class="card-title">Sold Units</h2></div><span class="tap">SALES LOG - DEC 3</span></div>
+          <div class="card-head"><div><h2 class="card-title">Sold Units</h2></div><span class="tap">SALES LOG - DEC 3</span></div>
           <div class="rep-list">
-            <div class="rep"><span class="rank">01</span><div><strong>David Ripley</strong><small>Front $370 · Back $150</small></div><span class="rep-units">1<small>UNITS</small></span><span class="rep-total">$520</span></div>
-            <div class="rep"><span class="rank">02</span><div><strong>Justin Henry</strong><small>Front $0 · Back $0</small></div><span class="rep-units">0<small>UNITS</small></span><span class="rep-total">$0</span></div>
-            <div class="rep"><span class="rank">03</span><div><strong>Pirooz Arabi</strong><small>Front $0 · Back $0</small></div><span class="rep-units">0<small>UNITS</small></span><span class="rep-total">$0</span></div>
+            <div class="rep rep-david"><span class="rank"><span class="rank-dot dot-1" aria-hidden="true"></span>01</span><div><strong>David Ripley</strong><small>Front $370 · Back $150</small></div><span class="rep-units">1<small>UNITS</small></span><span class="rep-total">$520</span></div>
+            <div class="rep rep-justin"><span class="rank"><span class="rank-dot dot-2" aria-hidden="true"></span>02</span><div><strong>Justin Henry</strong><small>Front $0 · Back $0</small></div><span class="rep-units">0<small>UNITS</small></span><span class="rep-total">$0</span></div>
+            <div class="rep rep-pirooz"><span class="rank"><span class="rank-dot dot-3" aria-hidden="true"></span>03</span><div><strong>Pirooz Arabi</strong><small>Front $0 · Back $0</small></div><span class="rep-units">0<small>UNITS</small></span><span class="rep-total">$0</span></div>
             <div class="rep" style="border-top:2px solid var(--line)"><span class="rank">TEAM</span><div><strong>Team total</strong><small>Front $370 · Back $150</small></div><span class="rep-units">1<small>UNITS</small></span><span class="rep-total">$520</span></div>
           </div>
           <p class="footnote" style="margin:14px 0 0">Sold Units tracks the active salespeople only — Justin Henry, David Ripley and Pirooz Arabi. Managers (Isaiah Contreras, Ashton Brown and Elias David) appear in Activity below, not in Sold Units. December MTD: 1 unit · $520, from the December 2026 LUX LYN sales log, read Dec 3, 2026. Team total foots to Overview.</p>
@@ -722,10 +779,8 @@
             <div class="act-row"><span class="act-name">David Ripley</span><span class="act-stat" data-label="SHOWROOM">1</span><span class="act-stat" data-label="PHONE">0</span><span class="act-stat" data-label="INTERNET">4</span><span class="act-stat" data-label="APPTS">1</span><span class="act-stat" data-label="CALLS">19</span><span class="act-stat" data-label="TEXTS">7</span></div>
             <div class="act-row"><span class="act-name">Pirooz Arabi</span><span class="act-stat" data-label="SHOWROOM">1</span><span class="act-stat" data-label="PHONE">2</span><span class="act-stat" data-label="INTERNET">2</span><span class="act-stat" data-label="APPTS">0</span><span class="act-stat" data-label="CALLS">15</span><span class="act-stat" data-label="TEXTS">8</span></div>
             <div class="act-row"><span class="act-name">Isaiah Contreras</span><span class="act-stat" data-label="SHOWROOM">0</span><span class="act-stat" data-label="PHONE">0</span><span class="act-stat" data-label="INTERNET">0</span><span class="act-stat" data-label="APPTS">1</span><span class="act-stat" data-label="CALLS">0</span><span class="act-stat" data-label="TEXTS">0</span></div>
-            <div class="act-row"><span class="act-name">Tim Saunders</span><span class="act-stat" data-label="SHOWROOM">0</span><span class="act-stat" data-label="PHONE">0</span><span class="act-stat" data-label="INTERNET">0</span><span class="act-stat" data-label="APPTS">0</span><span class="act-stat" data-label="CALLS">—</span><span class="act-stat" data-label="TEXTS">—</span></div>
             <div class="act-row"><span class="act-name">Ashton Brown</span><span class="act-stat" data-label="SHOWROOM">0</span><span class="act-stat" data-label="PHONE">0</span><span class="act-stat" data-label="INTERNET">0</span><span class="act-stat" data-label="APPTS">1</span><span class="act-stat" data-label="CALLS">6</span><span class="act-stat" data-label="TEXTS">0</span></div>
             <div class="act-row"><span class="act-name">Elias David</span><span class="act-stat" data-label="SHOWROOM">0</span><span class="act-stat" data-label="PHONE">1</span><span class="act-stat" data-label="INTERNET">0</span><span class="act-stat" data-label="APPTS">0</span><span class="act-stat" data-label="CALLS">4</span><span class="act-stat" data-label="TEXTS">12</span></div>
-            <div class="act-row team"><span class="act-name">TEAM</span><span class="act-stat" data-label="SHOWROOM">2</span><span class="act-stat" data-label="PHONE">4</span><span class="act-stat" data-label="INTERNET">8</span><span class="act-stat" data-label="APPTS">3</span><span class="act-stat" data-label="CALLS">63</span><span class="act-stat" data-label="TEXTS">33</span></div>
           </div>
         </article>
       </div>
@@ -776,7 +831,6 @@
     <section id="snapshot" class="view" aria-label="Archived month snapshot">
       <div class="snapshot-banner"><div><strong id="snapBannerTitle">Month snapshot</strong><br><span id="snapBannerText"></span></div><button type="button" class="back-live" id="backLiveBtn">‹ BACK TO LIVE — DECEMBER</button></div>
       <div id="snapshotBody"></div>
-      <p class="footnote" id="snapFootnote" style="margin-top:16px"></p>
     </section>
   </main>
 
@@ -809,7 +863,7 @@
         return '<div class="lv-stage-row"><span class="nm">'+esc(s.label)+'</span><span class="lv-barwrap"><span class="lv-bar" style="display:block;width:'+w+'%;background:'+s.color+'"></span></span><span class="num">'+s.n+'</span></div>';
       }).join('');
 
-      var PEOPLE=[{"id": "pirooz", "name": "Pirooz Arabi", "count": 6, "meta": "6 working clients — 1 urgent, 1 appointment set Dec 4", "groups": [{"key": "urgent", "label": "Urgent", "items": [{"n": "Haley Rivera", "b": "Urgent", "d": "Used 2022 GMC Yukon XL, LLB4353A, flagged not available, Cheraw, SC 29520 — Email #2/Call #2 due Dec 3, 9:00 AM; get with a manager first on availability before any quote; customer offer now $31,000 highest, Navy Federal financing, wants full Carfax PDF, service records, OTD built for SC tax, and a daylight video walkaround before a 5-hour trip."}]}, {"key": "working", "label": "Working", "items": [{"n": "Flynn Kallam", "d": "Used 2026 BMW 530i, LLL6408, Boydton, VA — Email #2/Call #2 due Dec 3, 8:00 AM; called, texted and emailed all details; wants Saturday test drive with husband; confirm availability with Elias, send video walkaround."}, {"n": "Christopher Reynolds", "d": "New 2026 BMW 330, LLB4269 — test drive appointment set Dec 4 at 1:30 PM (with Isaiah Contreras); advisor already spoke with customer and confirmed by email; confirm day of and have the car ready."}, {"n": "Ken Tucci", "d": "2026 BMW XM, Oradell, NJ 07649, no email on file, Working — get with a manager and get lease numbers ASAP ($122,275 before promotions/rebate); customer texted his NJ address, plans to ship the car to NJ; follow up Dec 3."}, {"n": "Robert Shenigo", "d": "New 2027 Mercedes-Benz GLS, no stock number, White Stone, VA 22578 — showroom lead, sent a build, buying this month, 24-month finance, sticking with his color/options; advisor sent 2 VA options at $104,705; respect his pace — one clean follow-up Dec 3, no extra touches."}, {"n": "Margaret Stinnett", "d": "Carfax trade lead, Buena Vista, VA 24416, no vehicle of interest; trade is a 2014 Chevrolet Tahoe, Carfax shows $3,150-$4,840 range; Carfax trade-in email being sent — Pirooz to follow up again this afternoon; Phone Follow Up due Dec 3, 9:17 PM."}]}]}, {"id": "david", "name": "David Ripley", "count": 5, "meta": "5 working clients — 1 urgent", "groups": [{"key": "urgent", "label": "Urgent", "items": [{"n": "Alexander Kerr", "b": "Urgent", "d": "Used 2022 GMC Yukon XL Denali, LLB4353A, flagged not available, Pataskala, OH — Email #2 overdue (due Dec 2, 10:00 AM); phone number no good, waiting on email; verify location; do not quote as available."}]}, {"key": "working", "label": "Working", "items": [{"n": "Emma Hudson", "d": "Showroom, no vehicle pinned yet; totaled Subaru, insurance check coming; looking at XC40, GLA or another Subaru, $450-$500/mo, $3K down — Call #2 overdue (due Dec 2, 1:06 PM)."}, {"n": "Mark Kelly", "d": "Used 2025 Mercedes-Benz GLA, LRP3634, Arlington, TX 76011, email only, Engaged — Email #2 overdue (due Dec 2, 3:00 PM); verify location first; asked if we can knock anything off the price and is comparing a car $800 cheaper; get with Elias before answering on price."}, {"n": "Karito Rodriguez", "d": "Used 2025 Mercedes-Benz C-Class, LLL6404, Roanoke, VA 24023, email only, no phone on file, Working — Email #2 due Dec 3, 11:00 AM; availability email already sent and customer clicked the iPacket link; ask for a good phone number."}, {"n": "Alelopehu Young", "d": "Used 2026 BMW X5 M60i, SM36597A, Indianapolis, IN 46204, email only, no phone on file — Email #2 due Dec 3, 9:00 AM; verify location first; first-response email already sent; ask for a good phone number."}]}]}, {"id": "justin", "name": "Justin Henry", "count": 3, "meta": "3 working clients — 2 on the same flagged X5", "groups": [{"key": "urgent", "label": "Urgent", "items": [{"n": "Gerard Joseph Logan", "b": "Urgent", "d": "New 2026 BMW X5, LLB4210, flagged not available, Buffalo, NY 14221, no email on file, do not text — get with a manager first to confirm true availability, then call with corrected status and options; cash buyer."}]}, {"key": "working", "label": "Working", "items": [{"n": "Saintilien Johnson", "d": "New 2026 BMW X5, LLB4210, flagged not available, Windsor, NC 27983 — Call #2 overdue (due Dec 2, 4:38 PM); verify location first; lease $800/mo, $0 down, 15k mi, 36 mo worked on a loaner, worksheet sent Dec 1; get with Elias before revised numbers."}, {"n": "Hassan Ramay", "d": "2026 BMW X3, $48,750, ZIP 94589 only on file — verify ZIP first; Sales AI email only, needs human takeover; customer asked about Driving Assistance Professional Package 5AU, clean title/no accidents, original in-service date, and availability — get manager answers before pushing a trip; Email #1/Call #1 overdue."}]}]}, {"id": "isaiah", "name": "Isaiah Contreras", "count": 2, "meta": "2 working clients — both Carfax trade leads", "groups": [{"key": "urgent", "label": "Urgent", "items": [{"n": "Logan Clark", "b": "Urgent", "d": "Carfax trade lead, no vehicle of interest; trade is a non-running 2018 Toyota Tacoma with engine failure, Carfax value $17,270 specific; trade-in email sent Dec 2 — Phone Follow Up overdue (due Dec 2, 7:19 AM); follow up again this afternoon."}]}, {"key": "working", "label": "Working", "items": [{"n": "Sultana Kareem", "d": "Carfax trade lead, Red House, VA 23963, no vehicle of interest; trade is a 2014 Mazda3, Carfax shows $2,400 specific; Carfax trade-in email being sent; no advisor contact yet — Phone Follow Up due Dec 3, 11:08 PM; Isaiah to follow up again this afternoon."}]}]}, {"id": "elias", "name": "Elias David", "count": 1, "meta": "1 working client — X7 numbers needed", "groups": [{"key": "working", "label": "Working", "items": [{"n": "Todd Holtzman", "d": "New 2027 BMW X7, LLB4376 — already spoke with manager; Elias emailed 3 X7 options and the customer opened it and clicked the iPacket links; no photos online yet on those units — get numbers ASAP, text photos of the X7 options, follow up Dec 3."}]}]}, {"id": "tim", "name": "Tim Saunders", "count": 0, "meta": "No current clients", "groups": []}, {"id": "unassigned", "name": "Unassigned", "count": 0, "meta": "None unassigned", "groups": []}];
+      var PEOPLE=[{"id": "pirooz", "name": "Pirooz Arabi", "count": 6, "meta": "6 working clients — 1 urgent, 1 appointment set Dec 4", "groups": [{"key": "urgent", "label": "Urgent", "items": [{"n": "Haley Rivera", "b": "Urgent", "d": "Used 2022 GMC Yukon XL, LLB4353A, flagged not available, Cheraw, SC 29520 — Email #2/Call #2 due Dec 3, 9:00 AM; get with a manager first on availability before any quote; customer offer now $31,000 highest, Navy Federal financing, wants full Carfax PDF, service records, OTD built for SC tax, and a daylight video walkaround before a 5-hour trip."}]}, {"key": "working", "label": "Working", "items": [{"n": "Flynn Kallam", "d": "Used 2026 BMW 530i, LLL6408, Boydton, VA — Email #2/Call #2 due Dec 3, 8:00 AM; called, texted and emailed all details; wants Saturday test drive with husband; confirm availability with Elias, send video walkaround."}, {"n": "Christopher Reynolds", "d": "New 2026 BMW 330, LLB4269 — test drive appointment set Dec 4 at 1:30 PM (with Isaiah Contreras); advisor already spoke with customer and confirmed by email; confirm day of and have the car ready."}, {"n": "Ken Tucci", "d": "2026 BMW XM, Oradell, NJ 07649, no email on file, Working — get with a manager and get lease numbers ASAP ($122,275 before promotions/rebate); customer texted his NJ address, plans to ship the car to NJ; follow up Dec 3."}, {"n": "Robert Shenigo", "d": "New 2027 Mercedes-Benz GLS, no stock number, White Stone, VA 22578 — showroom lead, sent a build, buying this month, 24-month finance, sticking with his color/options; advisor sent 2 VA options at $104,705; respect his pace — one clean follow-up Dec 3, no extra touches."}, {"n": "Margaret Stinnett", "d": "Carfax trade lead, Buena Vista, VA 24416, no vehicle of interest; trade is a 2014 Chevrolet Tahoe, Carfax shows $3,150-$4,840 range; Carfax trade-in email being sent — Pirooz to follow up again this afternoon; Phone Follow Up due Dec 3, 9:17 PM."}]}]}, {"id": "david", "name": "David Ripley", "count": 5, "meta": "5 working clients — 1 urgent", "groups": [{"key": "urgent", "label": "Urgent", "items": [{"n": "Alexander Kerr", "b": "Urgent", "d": "Used 2022 GMC Yukon XL Denali, LLB4353A, flagged not available, Pataskala, OH — Email #2 overdue (due Dec 2, 10:00 AM); phone number no good, waiting on email; verify location; do not quote as available."}]}, {"key": "working", "label": "Working", "items": [{"n": "Emma Hudson", "d": "Showroom, no vehicle pinned yet; totaled Subaru, insurance check coming; looking at XC40, GLA or another Subaru, $450-$500/mo, $3K down — Call #2 overdue (due Dec 2, 1:06 PM)."}, {"n": "Mark Kelly", "d": "Used 2025 Mercedes-Benz GLA, LRP3634, Arlington, TX 76011, email only, Engaged — Email #2 overdue (due Dec 2, 3:00 PM); verify location first; asked if we can knock anything off the price and is comparing a car $800 cheaper; get with Elias before answering on price."}, {"n": "Karito Rodriguez", "d": "Used 2025 Mercedes-Benz C-Class, LLL6404, Roanoke, VA 24023, email only, no phone on file, Working — Email #2 due Dec 3, 11:00 AM; availability email already sent and customer clicked the iPacket link; ask for a good phone number."}, {"n": "Alelopehu Young", "d": "Used 2026 BMW X5 M60i, SM36597A, Indianapolis, IN 46204, email only, no phone on file — Email #2 due Dec 3, 9:00 AM; verify location first; first-response email already sent; ask for a good phone number."}]}]}, {"id": "justin", "name": "Justin Henry", "count": 3, "meta": "3 working clients — 2 on the same flagged X5", "groups": [{"key": "urgent", "label": "Urgent", "items": [{"n": "Gerard Joseph Logan", "b": "Urgent", "d": "New 2026 BMW X5, LLB4210, flagged not available, Buffalo, NY 14221, no email on file, do not text — get with a manager first to confirm true availability, then call with corrected status and options; cash buyer."}]}, {"key": "working", "label": "Working", "items": [{"n": "Saintilien Johnson", "d": "New 2026 BMW X5, LLB4210, flagged not available, Windsor, NC 27983 — Call #2 overdue (due Dec 2, 4:38 PM); verify location first; lease $800/mo, $0 down, 15k mi, 36 mo worked on a loaner, worksheet sent Dec 1; get with Elias before revised numbers."}, {"n": "Hassan Ramay", "d": "2026 BMW X3, $48,750, ZIP 94589 only on file — verify ZIP first; Sales AI email only, needs human takeover; customer asked about Driving Assistance Professional Package 5AU, clean title/no accidents, original in-service date, and availability — get manager answers before pushing a trip; Email #1/Call #1 overdue."}]}]}, {"id": "isaiah", "name": "Isaiah Contreras", "count": 2, "meta": "2 working clients — both Carfax trade leads", "groups": [{"key": "urgent", "label": "Urgent", "items": [{"n": "Logan Clark", "b": "Urgent", "d": "Carfax trade lead, no vehicle of interest; trade is a non-running 2018 Toyota Tacoma with engine failure, Carfax value $17,270 specific; trade-in email sent Dec 2 — Phone Follow Up overdue (due Dec 2, 7:19 AM); follow up again this afternoon."}]}, {"key": "working", "label": "Working", "items": [{"n": "Sultana Kareem", "d": "Carfax trade lead, Red House, VA 23963, no vehicle of interest; trade is a 2014 Mazda3, Carfax shows $2,400 specific; Carfax trade-in email being sent; no advisor contact yet — Phone Follow Up due Dec 3, 11:08 PM; Isaiah to follow up again this afternoon."}]}]}, {"id": "elias", "name": "Elias David", "count": 1, "meta": "1 working client — X7 numbers needed", "groups": [{"key": "working", "label": "Working", "items": [{"n": "Todd Holtzman", "d": "New 2027 BMW X7, LLB4376 — already spoke with manager; Elias emailed 3 X7 options and the customer opened it and clicked the iPacket links; no photos online yet on those units — get numbers ASAP, text photos of the X7 options, follow up Dec 3."}]}]}, {"id": "unassigned", "name": "Unassigned", "count": 0, "meta": "None unassigned", "groups": []}];
       var grid=document.getElementById('peopleGrid');
       var selected='justin';
       function renderPeople(){
@@ -844,30 +898,38 @@
   </script>
   <script>
     /* Month snapshots — archived final months behind the LIVE dropdown.
-       November: final Nov 30, 2026 pull (sales log, eLEADS, Purple Cloud, DealersLink).
+       November: REBUILT Dec 3, 2026 from the November 2026 sales log as read that day
+       (the log was edited after the Nov 30 freeze). The log credits four rows to House,
+       all ARI Fleet LT deals at $750 front / $0 back, but stock 1588451 appears twice
+       (deals 114447 and 114454) and is counted ONCE: House = 3 deals / $2,250, month =
+       23 units / $106,327. eLEADS, Purple Cloud and DealersLink lines are the Nov 30 pull.
        October: final Oct 31 sales log pulled Nov 1, 2026. Board launched October 2026 — no September snapshot exists. */
     (function(){
       function money(n){var neg=n<0;var s=Math.abs(n).toLocaleString('en-US');return (neg?'-$':'$')+s}
       var MONTHS={
         nov:{
-          label:'NOV 2026 — FINAL', kicker:'WAR ROOM - NOVEMBER 2026 - FINAL - 25 OF 25 SELLING DAYS',
-          banner:'November 2026 — month-end final. This is how the month closed, not a live feed.',
-          units:24,newUnits:10,usedUnits:14,total:107077,front:63018,back:44059,
-          newTotal:88051,newFront:53227,newBack:34824,usedTotal:19026,usedFront:9790,usedBack:9235,
-          newMake:'BMW 5 / $42,301 · Mercedes-Benz 4 / $40,470 · Volvo 1 / $5,281',
-          usedMake:'BMW 6 / $11,828 · Volvo 5 / $715 · Mercedes-Benz 1 / $3,936 · Cadillac 1 / $3,306 · VW 1 / -$759',
+          label:'NOV 26 — FINAL SNAP', kicker:'WAR ROOM - NOVEMBER 2026 - NOV 26 FINAL SNAP',
+          banner:'', checkNote:'Log check: the November log lists 24 rows — stock 1588451 (ARI Fleet) appears twice and is counted once, so the month stands at <strong>23 units</strong>, not 24.',
+          units:23,newUnits:10,usedUnits:13,total:106327,front:62268,back:44059,
+          newTotal:88051,newFront:53227,newBack:34824,usedTotal:18276,usedFront:9041,usedBack:9235,
+          newMake:'BMW 5 / $42,300 · Mercedes-Benz 4 / $40,470 · Volvo 1 / $5,281',
+          usedMake:'BMW 6 / $11,828 · Volvo 4 / -$35 · Mercedes-Benz 1 / $3,936 · Cadillac 1 / $3,306 · VW 1 / -$759',
+          makes:[
+            {name:'BMW',cls:'bmw',nu:5,ng:42300,uu:6,ug:11828},
+            {name:'Mercedes-Benz',cls:'benz',nu:4,ng:40470,uu:1,ug:3936},
+            {name:'Volvo',cls:'volvo',nu:1,ng:5281,uu:4,ug:-35},
+            {name:'Other',cls:'other',nu:null,ng:null,uu:2,ug:2547}],
           sold:[
-            {n:'Pirooz Arabi',u:'7.5',g:44224,sub:'Total gross · month-end final'},
-            {n:'Justin Henry',u:'6.5',g:31678,sub:'Total gross · month-end final'},
-            {n:'David Ripley',u:'9',g:30426,sub:'Total gross · month-end final'},
-            {n:'House',u:'1',g:750,sub:'House deal · needed for the team total to foot'}],
+            {n:'David Ripley',u:'8',g:29675,sub:'Total gross',cls:'david'},
+            {n:'Pirooz Arabi',u:'6.5',g:43474,sub:'Total gross',cls:'pirooz'},
+            {n:'Justin Henry',u:'5.5',g:30928,sub:'Total gross',cls:'justin'}],
           activity:[
             ['Justin Henry',6,11,32,3,116,288],['David Ripley',10,3,40,9,147,488],['Pirooz Arabi',4,10,35,17,110,433],
-            ['Isaiah Contreras',0,0,3,4,37,49],['Ashton Brown',0,0,0,4,97,9],['Elias David',4,1,5,1,43,172],['Tim Saunders',0,0,0,0,20,96]],
-          actTeam:[24,25,115,38,570,1535],
-          inventory:'125 total for sale — 77 new (BMW 39 · Mercedes-Benz 21 · Volvo 17) · 48 used. Oldest used: 2026 BMW XM Label LLB4039, 471 days. Used Health Report (51 units incl. wholesale): Under 20 days 6 · $75,938 — 20–50 days 14 · $525,775 — Over 50 days 31 · $1,463,980 — All 51 · avg $40,504 · $2,065,693 total · avg age 88 days.',
-          leads:'183 records in the Nov 1–30 eLEADS builder pull — Active 140 · Inactive 28 · Sold 15. Stage: New 37 · Working 76 · Engaged 17 · Negotiation 8 · Appointment 2 · Sold 15. Working-client board list: 139 — Arabi 46 · Henry 39 · Ripley 36 · Elias David 10 · Contreras 5 · Brown 3. By vehicle: New BMW 30 · New Mercedes-Benz 13 · New Volvo 8 · Used 61 · No vehicle pinned 27.',
-          footnote:'Snapshot source: Nov 30, 2026 pulls — November 2026 sales log (24 units · $107,077, foots above), eLEADS Nov 1–30, Purple Cloud Nov 1–30, DealersLink Nov 30. Sold Units lists the active salespeople only, plus the 1 House deal so the team total foots to the month total; managers appear in Activity only.'
+            ['Tim Saunders',0,0,0,0,20,96]],
+          actTeam:[20,24,107,29,393,1305],
+          inventory:'125 total — 77 new · 48 used. New by make: BMW 39 · Mercedes-Benz 21 · Volvo 17. Oldest used: 2026 BMW XM Label LLB4039 — 471 days.',
+          leads:'183 leads in November. Worked: 103 (Working 76 · Engaged 17 · Negotiation 8 · Appointments 2). Done: 15 sold · 28 inactive. Carrying over: 140 active — including 37 new, not yet worked.',
+          footnote:''
         },
         oct:{
           label:'OCT 2026 — FINAL', kicker:'WAR ROOM - OCTOBER 2026 - FINAL - MONTH CLOSED OCT 31',
@@ -876,17 +938,28 @@
           newTotal:104349,newFront:72194,newBack:32155,usedTotal:52078,usedFront:36891,usedBack:15187,
           newMake:'BMW 8 / $67,106 · Mercedes-Benz 4 / $22,517 · Volvo 2 / $14,726',
           usedMake:'BMW 6 / $34,353 · Mercedes-Benz 3 / -$386 · Volvo 1 / $6,795 · Other 4 / $11,315',
+          makes:[
+            {name:'BMW',cls:'bmw',nu:8,ng:67106,uu:6,ug:34353},
+            {name:'Mercedes-Benz',cls:'benz',nu:4,ng:22517,uu:3,ug:-386},
+            {name:'Volvo',cls:'volvo',nu:2,ng:14726,uu:1,ug:6795},
+            {name:'Other',cls:'other',nu:null,ng:null,uu:4,ug:11315}],
           sold:[
-            {n:'Justin Henry',u:'13',g:89821,sub:'Front $56,941 · Back $32,881'},
-            {n:'David Ripley',u:'6.5',g:35851,sub:'Front $28,583 · Back $7,268'},
-            {n:'Pirooz Arabi',u:'8.5',g:30755,sub:'Front $23,562 · Back $7,193'}],
+            {n:'Justin Henry',u:'13',g:89821,sub:'Front $56,941 · Back $32,881',cls:'justin'},
+            {n:'Pirooz Arabi',u:'8.5',g:30755,sub:'Front $23,562 · Back $7,193',cls:'pirooz'},
+            {n:'David Ripley',u:'6.5',g:35851,sub:'Front $28,583 · Back $7,268',cls:'david'}],
           activity:null,actTeam:null,
-          inventory:'Last verified inventory for October (Oct 28–29 pull): 121 total — 75 new (BMW 34 · Mercedes-Benz 24 · Volvo 17) · 46 used. A final Oct 31 inventory pull was not saved with the October close-out.',
-          leads:'October activity and leads finals were not pulled in the saved October close-out — the close-out was the Oct 31 sales log only. No October lead numbers are shown rather than carrying another month forward.',
-          footnote:'Snapshot source: October 2026 sales log final through Oct 31, pulled Nov 1, 2026 (28 units · $156,427; salesperson units and gross foot to the month total). Inventory line is the last verified October pull, labeled with its date. Sold Units lists the active salespeople only.'
+          inventory:'121 total — 75 new · 46 used. New by make: BMW 34 · Mercedes-Benz 24 · Volvo 17. Last verified pull: Oct 28–29.',
+          leads:'No October lead pull was saved with the close-out, so no lead numbers are shown for October.',
+          footnote:''
         }
       };
       function avg(t,u){return u?Math.round(t/u):0}
+      function badge(cls){
+        if(cls==='bmw')return '<svg class="inv-badge" viewBox="0 0 40 40" role="img" aria-label="BMW"><circle cx="20" cy="20" r="18.5" fill="#0d1015" stroke="#4a5568" stroke-width="1.5"/><circle cx="20" cy="20" r="11" fill="#eef1f6"/><path d="M20 20 L20 9 A11 11 0 0 1 31 20 Z" fill="#2e9be6"/><path d="M20 20 L20 31 A11 11 0 0 1 9 20 Z" fill="#2e9be6"/><circle cx="20" cy="20" r="11" fill="none" stroke="#4a5568" stroke-width="1"/><text x="11.5" y="10.5" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6" font-weight="600" fill="#dfe6f2">B</text><text x="20" y="8" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6" font-weight="600" fill="#dfe6f2">M</text><text x="28.5" y="10.5" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6" font-weight="600" fill="#dfe6f2">W</text></svg>';
+        if(cls==='benz')return '<svg class="inv-badge" viewBox="0 0 40 40" role="img" aria-label="Mercedes-Benz"><circle cx="20" cy="20" r="18" fill="#0d1014" stroke="#a7b2bd" stroke-width="2.2"/><g stroke="#d9e1e8" stroke-width="1.6" stroke-linejoin="round" fill="none"><path d="M20 4 L20 20 M20 20 L6.5 30 M20 20 L33.5 30"/></g><circle cx="20" cy="20" r="2.2" fill="#d9e1e8"/></svg>';
+        if(cls==='volvo')return '<svg class="inv-badge" viewBox="0 0 40 40" role="img" aria-label="Volvo"><circle cx="18" cy="22" r="13" fill="#0a0c10" stroke="#a7b2bd" stroke-width="2.2"/><g stroke="#a7b2bd" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="23.5" y1="16.5" x2="34" y2="6"/><path d="M28.6 5.4 L34.6 5.4 L34.6 11.4"/></g><rect x="5" y="18.4" width="26" height="7.4" fill="#a7b2bd"/><text x="18" y="24.4" text-anchor="middle" font-family="IBM Plex Sans Condensed,sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.1" fill="#0a0e13">VOLVO</text></svg>';
+        return '<span class="inv-logo"><img src="assets/berglund-luxury-logo.jpg" alt="Berglund Luxury Lynchburg" width="1500" height="525"></span>';
+      }
       function render(m){
         var h='';
         h+='<div class="metrics">'
@@ -895,16 +968,21 @@
           +'<article class="card metric metric-new"><span class="metric-label">New gross — final</span><div class="metric-value">'+money(m.newTotal)+'</div><span class="metric-sub">Front <strong>'+money(m.newFront)+'</strong> · back <strong>'+money(m.newBack)+'</strong> · <strong>'+m.newUnits+'</strong> units · Avg <strong>'+money(avg(m.newTotal,m.newUnits))+'</strong></span></article>'
           +'<article class="card metric metric-used"><span class="metric-label">Used gross — final</span><div class="metric-value">'+money(m.usedTotal)+'</div><span class="metric-sub">Front <strong>'+money(m.usedFront)+'</strong> · back <strong>'+money(m.usedBack)+'</strong> · <strong>'+m.usedUnits+'</strong> units · Avg <strong>'+money(avg(m.usedTotal,m.usedUnits))+'</strong></span></article>'
           +'</div>';
-        h+='<div class="split-grid" style="margin-top:14px"><article class="card card-pad span-12"><div class="card-head"><div><span class="section-label">Sold by make — final</span><h2 class="card-title">New &amp; Used By Make</h2></div></div>'
-          +'<p class="glance-line">New<strong>'+m.newMake+'</strong></p><p class="glance-line">Used<strong>'+m.usedMake+'</strong></p></article></div>';
-        var rows=m.sold.map(function(r,i){return '<div class="rep"><span class="rank">0'+(i+1)+'</span><div><strong>'+r.n+'</strong><small>'+r.sub+'</small></div><span class="rep-units">'+r.u+'<small>UNITS</small></span><span class="rep-total">'+money(r.g)+'</span></div>'}).join('');
-        h+='<div class="split-grid" style="margin-top:14px"><article class="card card-pad span-12"><div class="card-head"><div><span class="section-label">Sold Units · active salespeople only · ranked by total gross</span><h2 class="card-title">Sold Units</h2></div></div><div class="rep-list">'+rows
-          +'<div class="rep" style="border-top:2px solid var(--line)"><span class="rank">TEAM</span><div><strong>Team total</strong><small>Front '+money(m.front)+' · Back '+money(m.back)+'</small></div><span class="rep-units">'+m.units+'<small>UNITS</small></span><span class="rep-total">'+money(m.total)+'</span></div></div></article></div>';
+        if(m.checkNote)h+='<p class="check-line">'+m.checkNote+'</p>';
+        var makeCards=m.makes.map(function(k){
+          var lines='';
+          if(k.nu!==null)lines+='<div class="snap-make-line"><span class="k">New</span><span class="v">'+k.nu+' · '+money(k.ng)+'</span></div>';
+          lines+='<div class="snap-make-line"><span class="k">Used</span><span class="v">'+k.uu+' · '+money(k.ug)+'</span></div>';
+          return '<article class="card snap-make inv-'+k.cls+'">'+badge(k.cls)+'<h3 class="snap-make-name">'+k.name+'</h3>'+lines+'</article>';
+        }).join('');
+        h+='<div style="margin-top:14px"><div class="card-head" style="margin-bottom:12px"><div><span class="section-label">Sold by make — final</span><h2 class="card-title">New &amp; Used By Make</h2></div></div><div class="snap-make-grid">'+makeCards+'</div></div>';
+        var sortedSold=m.sold.slice().sort(function(a,b){var du=parseFloat(b.u)-parseFloat(a.u);if(du!==0)return du;return b.g-a.g});
+        var rows=sortedSold.map(function(r,i){return '<div class="rep rep-'+r.cls+'"><span class="rank"><span class="rank-dot dot-'+(i+1)+'" aria-hidden="true"></span>0'+(i+1)+'</span><div><strong>'+r.n+'</strong><small>'+r.sub+'</small></div><span class="rep-units">'+r.u+'<small>UNITS</small></span><span class="rep-total">'+money(r.g)+'</span></div>'}).join('');
+        h+='<div class="split-grid" style="margin-top:14px"><article class="card card-pad span-12"><div class="card-head"><div><h2 class="card-title">Sold Units</h2></div></div><div class="rep-list">'+rows+'</div></article></div>';
         if(m.activity){
           var arows=m.activity.map(function(r){return '<div class="act-row"><span class="act-name">'+r[0]+'</span><span class="act-stat" data-label="SHOWROOM">'+r[1]+'</span><span class="act-stat" data-label="PHONE">'+r[2]+'</span><span class="act-stat" data-label="INTERNET">'+r[3]+'</span><span class="act-stat" data-label="APPTS">'+r[4]+'</span><span class="act-stat" data-label="CALLS">'+r[5]+'</span><span class="act-stat" data-label="TEXTS">'+r[6]+'</span></div>'}).join('');
           var t=m.actTeam;
-          h+='<div class="split-grid" style="margin-top:14px"><article class="card card-pad span-12"><div class="card-head"><div><span class="section-label">Activity — eLEADS ups &amp; Purple Cloud calls/texts, full month</span><h2 class="card-title">Activity</h2></div></div><div class="activity"><div class="act-row act-head" aria-hidden="true"><span class="act-name"></span><span>SHOWROOM</span><span>PHONE</span><span>INTERNET</span><span>APPTS</span><span>CALLS</span><span>TEXTS</span></div>'+arows
-            +'<div class="act-row team"><span class="act-name">TEAM</span><span class="act-stat" data-label="SHOWROOM">'+t[0]+'</span><span class="act-stat" data-label="PHONE">'+t[1]+'</span><span class="act-stat" data-label="INTERNET">'+t[2]+'</span><span class="act-stat" data-label="APPTS">'+t[3]+'</span><span class="act-stat" data-label="CALLS">'+t[4]+'</span><span class="act-stat" data-label="TEXTS">'+t[5]+'</span></div></div></article></div>';
+          h+='<div class="split-grid" style="margin-top:14px"><article class="card card-pad span-12"><div class="card-head"><div><h2 class="card-title">Activity</h2></div></div><div class="act-totals"><p class="glance-line">Showroom<strong>'+t[0]+'</strong></p><p class="glance-line">Phone<strong>'+t[1]+'</strong></p><p class="glance-line">Internet<strong>'+t[2]+'</strong></p><p class="glance-line">Appointments<strong>'+t[3]+'</strong></p><p class="glance-line">Calls<strong>'+t[4]+'</strong></p><p class="glance-line">Texts<strong>'+t[5]+'</strong></p></div><div class="activity"><div class="act-row act-head" aria-hidden="true"><span class="act-name"></span><span>SHOWROOM</span><span>PHONE</span><span>INTERNET</span><span>APPTS</span><span>CALLS</span><span>TEXTS</span></div>'+arows+'</div></article></div>';
         }
         h+='<div class="split-grid" style="margin-top:14px"><article class="card card-pad span-12"><div class="card-head"><div><span class="section-label">Inventory</span><h2 class="card-title">Inventory At Month-End</h2></div></div><p class="metric-sub" style="font-size:16px">'+m.inventory+'</p></article>'
           +'<article class="card card-pad span-12"><div class="card-head"><div><span class="section-label">Leads</span><h2 class="card-title">Leads — Month Summary</h2></div></div><p class="metric-sub" style="font-size:16px">'+m.leads+'</p></article></div>';
@@ -932,7 +1010,6 @@
         document.getElementById('snapBannerText').textContent=m.banner;
         document.getElementById('snapBannerTitle').textContent=m.label+' — SNAPSHOT';
         document.getElementById('snapshotBody').innerHTML=render(m);
-        document.getElementById('snapFootnote').textContent=m.footnote;
         document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
         tabsNav.style.display='none';snap.classList.add('active');
         menu.querySelectorAll('.month-opt').forEach(function(o){var on=o.dataset.month===key;o.classList.toggle('sel',on);o.setAttribute('aria-selected',on?'true':'false')});
