@@ -59,6 +59,27 @@
     .command h1{margin:0;font-size:clamp(24px,5.6vw,36px);line-height:1.02;letter-spacing:.08em;font-weight:700}
     .kicker{font-size:clamp(11px,2.8vw,15px);line-height:1.6;letter-spacing:.26em;color:var(--muted);margin:11px 0 0;text-transform:uppercase}
     .status{display:flex;align-items:center;gap:9px;color:var(--lime);font-size:clamp(13px,3vw,19px);font-weight:600;letter-spacing:.2em;text-align:right;white-space:nowrap;font-family:"IBM Plex Sans Condensed",sans-serif}
+    /* Month selector — LIVE pill is a dropdown for archived month snapshots */
+    .month-wrap{position:relative;text-align:right}
+    .month-btn{display:flex;align-items:center;gap:9px;background:none;border:0;padding:6px 2px;cursor:pointer;color:var(--lime);font-size:clamp(13px,3vw,19px);font-weight:600;letter-spacing:.2em;white-space:nowrap;font-family:"IBM Plex Sans Condensed",sans-serif}
+    .month-btn:hover,.month-btn:focus-visible{outline:1px solid var(--line);outline-offset:3px;border-radius:6px}
+    .month-btn .chev{font-size:11px;letter-spacing:0;color:var(--muted)}
+    .month-btn.is-archived{color:var(--gold)}
+    .month-btn.is-archived .pulse{background:var(--gold);box-shadow:0 0 9px rgba(245,184,61,.9),0 0 0 7px rgba(245,184,61,.07);animation:none}
+    .month-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:248px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.45);display:none;text-align:left}
+    .month-menu.open{display:block}
+    .month-opt{display:flex;width:100%;justify-content:space-between;align-items:center;gap:14px;background:none;border:0;border-radius:8px;padding:11px 12px;cursor:pointer;color:var(--text);font:inherit;text-align:left}
+    .month-opt:hover,.month-opt:focus-visible{background:var(--wash);outline:none}
+    .month-opt .mo-name{font-size:16px;font-weight:700;letter-spacing:.04em}
+    .month-opt .mo-sub{display:block;color:var(--muted);font:500 10px/1.4 "IBM Plex Mono",monospace;letter-spacing:.08em;margin-top:2px}
+    .month-opt .mo-tag{font:700 9px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;padding:4px 7px;border-radius:20px;border:1px solid var(--lime);color:var(--lime);white-space:nowrap}
+    .month-opt .mo-tag.final{border-color:var(--gold);color:var(--gold)}
+    .month-opt.sel{background:var(--cyan-dim)}
+    .snapshot-banner{border:1px solid #6b551f;background:#221c0e;border-radius:12px;padding:13px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+    .snapshot-banner strong{color:var(--gold);font:700 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+    .snapshot-banner span{color:var(--text);font-size:14px;line-height:1.4}
+    .back-live{border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:7px;padding:8px 12px;cursor:pointer;font:700 10px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;white-space:nowrap}
+    .back-live:hover,.back-live:focus-visible{background:#2c240d;outline:none}
     .pulse{width:16px;height:16px;border-radius:50%;background:var(--lime);box-shadow:0 0 9px rgba(57,218,136,.9),0 0 0 7px rgba(57,218,136,.07);animation:pulseGlow 2.2s ease-in-out infinite}
     @keyframes pulseGlow{0%,100%{box-shadow:0 0 9px rgba(57,218,136,.9),0 0 0 7px rgba(57,218,136,.07)}50%{box-shadow:0 0 12px rgba(57,218,136,1),0 0 0 11px rgba(57,218,136,.13)}}
     .updated-line{margin:14px 2px 0;color:var(--muted);font:500 11px/1.5 "IBM Plex Mono",monospace;letter-spacing:.06em}
@@ -265,8 +286,10 @@
       .brand-logo img{height:14px}
       .command{display:block;position:relative}
       .command h1{font-size:19px;max-width:250px}
-      .command .status{position:absolute;right:0;top:1px;padding:0;font-size:10px;gap:7px}
+      .command .month-wrap{position:absolute;right:0;top:1px}
+      .command .month-btn{padding:0;font-size:10px;gap:7px}
       .command .pulse{width:10px;height:10px}
+      .month-menu{min-width:220px}
       .kicker{font-size:9px;line-height:1.7;letter-spacing:.18em;margin-top:10px}
       .metrics{gap:8px}
       .metric{min-height:210px;padding:16px}
@@ -488,12 +511,19 @@
     <section class="command" aria-labelledby="page-title">
       <div>
         <h1 id="page-title">BERGLUND LUXURY LYNCHBURG</h1>
-        <p class="kicker">BMW · MERCEDES-BENZ · VOLVO<br>WAR ROOM - DECEMBER 2026 - DAY 3 OF 27</p>
+        <p class="kicker">BMW · MERCEDES-BENZ · VOLVO<br><span id="kickerLine">WAR ROOM - DECEMBER 2026 - DAY 3 OF 27</span></p>
       </div>
-      <div class="status" role="status"><span class="pulse" aria-hidden="true"></span><span>LIVE</span></div>
+      <div class="month-wrap">
+        <button type="button" class="month-btn" id="monthBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select month: Live December 2026, or a final month snapshot"><span class="pulse" aria-hidden="true"></span><span id="monthBtnLabel">LIVE</span><span class="chev" aria-hidden="true">▾</span></button>
+        <div class="month-menu" id="monthMenu" role="listbox" aria-label="Month snapshots">
+          <button type="button" class="month-opt sel" data-month="live" role="option" aria-selected="true"><span><span class="mo-name">December 2026</span><span class="mo-sub">Current month · Day 3 of 27</span></span><span class="mo-tag">LIVE</span></button>
+          <button type="button" class="month-opt" data-month="nov" role="option" aria-selected="false"><span><span class="mo-name">November 2026</span><span class="mo-sub">Month-end final · 24 units · $107,077</span></span><span class="mo-tag final">FINAL</span></button>
+          <button type="button" class="month-opt" data-month="oct" role="option" aria-selected="false"><span><span class="mo-name">October 2026</span><span class="mo-sub">Month-end final · 28 units · $156,427</span></span><span class="mo-tag final">FINAL</span></button>
+        </div>
+      </div>
     </section>
 
-    <nav class="tabs" aria-label="Dashboard sections">
+    <nav class="tabs" id="tabsNav" aria-label="Dashboard sections">
       <button class="tab active" data-view="overview" aria-selected="true">OVERVIEW</button>
       <button class="tab" data-view="new" aria-selected="false">NEW</button>
       <button class="tab" data-view="used" aria-selected="false">USED</button>
@@ -502,17 +532,17 @@
 
     <section id="overview" class="view active">
       <div class="metrics">
-        <article class="card metric metric-units clickable" tabindex="0" role="button" aria-pressed="false" aria-label="Total units MTD: 0 total, 0 new, 0 used. Show new and used breakdown." data-units-toggle>
+        <article class="card metric metric-units clickable" tabindex="0" role="button" aria-pressed="false" aria-label="Total units MTD: 1 total, 1 new, 0 used. Show new and used breakdown." data-units-toggle>
           <div class="units-summary">
             <span class="metric-label">Total units MTD</span>
-            <div class="metric-value">0</div>
-            <span class="metric-sub">Through day <strong>3</strong> of <strong>27</strong> - Pace <strong>0</strong></span>
+            <div class="metric-value">1</div>
+            <span class="metric-sub">Through day <strong>3</strong> of <strong>27</strong> - Pace <strong>9</strong></span>
             <span class="tap">TAP FOR NEW / USED ›</span>
           </div>
           <div class="units-breakdown" aria-live="polite">
             <span class="metric-label">Units by type</span>
             <div class="units-split">
-              <div class="units-part"><span class="units-type">New</span><strong class="units-value">0</strong><span class="units-pace">Pace 0</span></div>
+              <div class="units-part"><span class="units-type">New</span><strong class="units-value">1</strong><span class="units-pace">Pace 9</span></div>
               <div class="units-part"><span class="units-type">Used</span><strong class="units-value">0</strong><span class="units-pace">Pace 0</span></div>
             </div>
             <span class="tap">TAP FOR TOTAL ›</span>
@@ -520,13 +550,13 @@
         </article>
         <article class="card metric metric-total">
           <span class="metric-label">Total gross MTD</span>
-          <div class="metric-value">$0</div>
-          <span class="metric-sub">Front <strong>$0</strong> · back <strong>$0</strong> · Avg <strong>$0</strong> per unit · Gross pace <strong>$0</strong></span>
+          <div class="metric-value">$520</div>
+          <span class="metric-sub">Front <strong>$370</strong> · back <strong>$150</strong> · Avg <strong>$520</strong> per unit · Gross pace <strong>$4,680</strong></span>
         </article>
         <article class="card metric metric-new">
           <span class="metric-label">New gross MTD</span>
-          <div class="metric-value">$0</div>
-          <span class="metric-sub">Front <strong>$0</strong> · back <strong>$0</strong> · <strong>0</strong> units · Avg <strong>$0</strong> · Gross pace <strong>$0</strong></span>
+          <div class="metric-value">$520</div>
+          <span class="metric-sub">Front <strong>$370</strong> · back <strong>$150</strong> · <strong>1</strong> unit · Avg <strong>$520</strong> · Gross pace <strong>$4,680</strong></span>
         </article>
         <article class="card metric metric-used">
           <span class="metric-label">Used gross MTD</span>
@@ -535,7 +565,7 @@
         </article>
       </div>
       <p class="glance-line">Deals working<strong>0</strong></p>
-      <p class="updated-line">SALES LOG — DECEMBER 2026 MTD (NO DECEMBER LOG FILE YET; VERIFIED DEC 3) - ELEADS ACTIVITY AND LEADS — DEC 1-3, 2026, PULLED DEC 3 - PURPLE CLOUD CALLS/TEXTS MTD — DEC 1-2, 2026, PULLED DEC 2 (CARRIED FORWARD: SIGN-IN CODE BLOCKED DEC 3) - DEALERSLINK INVENTORY AND USED HEALTH REPORT — PULLED DEC 3</p>
+      <p class="updated-line">SALES LOG — DECEMBER 2026 LUX LYN - SALES LOG, READ DEC 3, 2026, COVERING DEC 1-3, 2026 MTD - ELEADS ACTIVITY AND LEADS — DEC 1-3, 2026, PULLED DEC 3 - PURPLE CLOUD CALLS/TEXTS MTD — DEC 1-2, 2026, PULLED DEC 2 (CARRIED FORWARD: SIGN-IN CODE BLOCKED DEC 3) - DEALERSLINK INVENTORY AND USED HEALTH REPORT — PULLED DEC 3</p>
     </section>
 
     <section id="new" class="view">
@@ -544,13 +574,13 @@
           <div class="card-head"><div><span class="section-label">Summary · December MTD</span><h2 class="card-title">New At A Glance</h2></div><span class="tap">SALES LOG - DEC 3</span></div>
           <div class="tile-grid">
             <div class="tile"><span class="tile-label">New units in stock</span><span class="tile-num c-blue">75</span></div>
-            <div class="tile"><span class="tile-label">New sold MTD</span><span class="tile-num">0</span></div>
-            <div class="tile"><span class="tile-label">New gross</span><span class="tile-num c-green">$0</span></div>
-            <div class="tile"><span class="tile-label">Front</span><span class="tile-num positive">$0</span></div>
-            <div class="tile"><span class="tile-label">Back</span><span class="tile-num positive">$0</span></div>
-            <div class="tile"><span class="tile-label">Avg per unit</span><span class="tile-num">$0</span></div>
+            <div class="tile"><span class="tile-label">New sold MTD</span><span class="tile-num">1</span></div>
+            <div class="tile"><span class="tile-label">New gross</span><span class="tile-num c-green">$520</span></div>
+            <div class="tile"><span class="tile-label">Front</span><span class="tile-num positive">$370</span></div>
+            <div class="tile"><span class="tile-label">Back</span><span class="tile-num positive">$150</span></div>
+            <div class="tile"><span class="tile-label">Avg per unit</span><span class="tile-num">$520</span></div>
           </div>
-          <p class="glance-line">Sold by make<strong>BMW 0 / $0 · Mercedes-Benz 0 / $0 · Volvo 0 / $0</strong></p>
+          <p class="glance-line">Sold by make<strong>BMW 1 / $520 · Mercedes-Benz 0 / $0 · Volvo 0 / $0</strong></p>
           <p class="glance-line">Deals working (new)<strong>0</strong></p>
         </article>
         <div class="inv-row">
@@ -595,8 +625,8 @@
           <div class="card-head"><div><span class="section-label">New-car deals</span><h2 class="card-title">Every new deal · front &amp; back</h2></div><span class="tap">SALES LOG - DEC 3</span></div>
           <div class="deal-list">
             <div class="deal deal-head" aria-hidden="true"><div>DEAL</div><div class="deal-num">FRONT</div><div class="deal-num">BACK</div><div class="deal-num">TOTAL</div></div>
-            <div class="deal deal-total"><div><div class="deal-title">New total · 0 units</div><div class="deal-meta">AVG $0 PER UNIT</div></div><div class="deal-num" data-label="FRONT">$0</div><div class="deal-num" data-label="BACK">$0</div><div class="deal-num" data-label="TOTAL">$0</div></div>
-            <div class="empty-note">No December deals yet — no December 2026 sales log exists yet as of Dec 3, 2026. New totals are $0 and foot to Overview.</div>
+            <div class="deal"><div><div class="deal-title">2027 BMW 330 — HARDESTY</div><div class="deal-meta">12/2/2026 · DEAL #114459 · STOCK LLB4401 · SELLING PRICE $49,700 · TRADE 2023 BMW 330 (ACV $28,500) · SALESPERSON RIPLEY</div></div><div class="deal-num" data-label="FRONT">$370</div><div class="deal-num" data-label="BACK">$150</div><div class="deal-num" data-label="TOTAL">$520</div></div>
+            <div class="deal deal-total"><div><div class="deal-title">New total · 1 unit</div><div class="deal-meta">AVG $520 PER UNIT</div></div><div class="deal-num" data-label="FRONT">$370</div><div class="deal-num" data-label="BACK">$150</div><div class="deal-num" data-label="TOTAL">$520</div></div>
           </div>
         </article>
       </div>
@@ -657,7 +687,7 @@
           <div class="deal-list">
             <div class="deal deal-head" aria-hidden="true"><div>DEAL</div><div class="deal-num">FRONT</div><div class="deal-num">BACK</div><div class="deal-num">TOTAL</div></div>
             <div class="deal deal-total"><div><div class="deal-title">Used total · 0 units</div><div class="deal-meta">FRONT $0 · BACK $0</div></div><div class="deal-num" data-label="FRONT">$0</div><div class="deal-num" data-label="BACK">$0</div><div class="deal-num" data-label="TOTAL">$0</div></div>
-            <div class="empty-note">No December deals yet — no December 2026 sales log exists yet as of Dec 3, 2026. Used totals are $0 and foot to Overview.</div>
+            <div class="empty-note">No used deals yet in December — 0 used deals logged Dec 1-3, 2026. Used totals are $0 and foot to Overview.</div>
           </div>
         </article>
       </div>
@@ -666,19 +696,14 @@
     <section id="team" class="view">
       <div class="split-grid">
         <article class="card card-pad span-12">
-          <div class="card-head"><div><span class="section-label">Sold Units · ranked by total gross</span><h2 class="card-title">Sold Units</h2></div><span class="tap">NO DECEMBER SALES LOG YET - DEC 3</span></div>
+          <div class="card-head"><div><span class="section-label">Sold Units · ranked by total gross</span><h2 class="card-title">Sold Units</h2></div><span class="tap">SALES LOG - DEC 3</span></div>
           <div class="rep-list">
-            <div class="rep"><span class="rank">01</span><div><strong>Justin Henry</strong><small>Front $0 · Back $0</small></div><span class="rep-units">0<small>UNITS</small></span><span class="rep-total">$0</span></div>
-            <div class="rep"><span class="rank">02</span><div><strong>David Ripley</strong><small>Front $0 · Back $0</small></div><span class="rep-units">0<small>UNITS</small></span><span class="rep-total">$0</span></div>
+            <div class="rep"><span class="rank">01</span><div><strong>David Ripley</strong><small>Front $370 · Back $150</small></div><span class="rep-units">1<small>UNITS</small></span><span class="rep-total">$520</span></div>
+            <div class="rep"><span class="rank">02</span><div><strong>Justin Henry</strong><small>Front $0 · Back $0</small></div><span class="rep-units">0<small>UNITS</small></span><span class="rep-total">$0</span></div>
             <div class="rep"><span class="rank">03</span><div><strong>Pirooz Arabi</strong><small>Front $0 · Back $0</small></div><span class="rep-units">0<small>UNITS</small></span><span class="rep-total">$0</span></div>
-            <div class="rep"><span class="rank">04</span><div><strong>Isaiah Contreras</strong><small>Front $0 · Back $0</small></div><span class="rep-units">0<small>UNITS</small></span><span class="rep-total">$0</span></div>
-            <div class="rep"><span class="rank">05</span><div><strong>Tim Saunders</strong><small>Front $0 · Back $0</small></div><span class="rep-units">0<small>UNITS</small></span><span class="rep-total">$0</span></div>
-            <div class="rep"><span class="rank">06</span><div><strong>Ashton Brown</strong><small>Front $0 · Back $0</small></div><span class="rep-units">0<small>UNITS</small></span><span class="rep-total">$0</span></div>
-            <div class="rep"><span class="rank">07</span><div><strong>Elias David</strong><small>Front $0 · Back $0</small></div><span class="rep-units">0<small>UNITS</small></span><span class="rep-total">$0</span></div>
-            <div class="rep"><span class="rank">08</span><div><strong>House</strong><small>Front $0 · Back $0</small></div><span class="rep-units">0<small>UNITS</small></span><span class="rep-total">$0</span></div>
-            <div class="rep" style="border-top:2px solid var(--line)"><span class="rank">TEAM</span><div><strong>Team total</strong><small>Front $0 · Back $0</small></div><span class="rep-units">0<small>UNITS</small></span><span class="rep-total">$0</span></div>
+            <div class="rep" style="border-top:2px solid var(--line)"><span class="rank">TEAM</span><div><strong>Team total</strong><small>Front $370 · Back $150</small></div><span class="rep-units">1<small>UNITS</small></span><span class="rep-total">$520</span></div>
           </div>
-          <p class="footnote" style="margin:14px 0 0">December MTD: 0 units - $0 total gross for every salesperson. No December sales log exists yet, verified Dec 3, 2026. Team total foots to Overview.</p>
+          <p class="footnote" style="margin:14px 0 0">Sold Units tracks the active salespeople only — Justin Henry, David Ripley and Pirooz Arabi. Managers (Isaiah Contreras, Ashton Brown and Elias David) appear in Activity below, not in Sold Units. December MTD: 1 unit · $520, from the December 2026 LUX LYN sales log, read Dec 3, 2026. Team total foots to Overview.</p>
         </article>
       </div>
       <div class="split-grid" style="margin-top:14px">
@@ -745,7 +770,13 @@
         </article>
       </div>
       </div>
-      <p class="footnote" style="margin-top:16px">Board updated Dec 3, 2026. Sources: Sales log — December 2026 MTD, no December log file yet, verified Dec 3, 2026; December MTD $0 / 0 units. eLEADS activity and leads — Dec 1-3, 2026, pulled Dec 3, 2026. Purple Cloud calls/texts MTD — Dec 1-2, 2026, pulled Dec 2, 2026 (carried forward: sign-in code blocked Dec 3). DealersLink inventory and Used Health Report — pulled Dec 3, 2026.</p>
+      <p class="footnote" style="margin-top:16px">Board updated Dec 3, 2026. Sources: Sales log — December 2026 LUX LYN - SALES LOG, read Dec 3, 2026, covering Dec 1-3, 2026 MTD; December MTD $520 / 1 unit. eLEADS activity and leads — Dec 1-3, 2026, pulled Dec 3, 2026. Purple Cloud calls/texts MTD — Dec 1-2, 2026, pulled Dec 2, 2026 (carried forward: sign-in code blocked Dec 3). DealersLink inventory and Used Health Report — pulled Dec 3, 2026.</p>
+    </section>
+
+    <section id="snapshot" class="view" aria-label="Archived month snapshot">
+      <div class="snapshot-banner"><div><strong id="snapBannerTitle">Month snapshot</strong><br><span id="snapBannerText"></span></div><button type="button" class="back-live" id="backLiveBtn">‹ BACK TO LIVE — DECEMBER</button></div>
+      <div id="snapshotBody"></div>
+      <p class="footnote" id="snapFootnote" style="margin-top:16px"></p>
     </section>
   </main>
 
@@ -761,7 +792,7 @@
       function toggleUnits(){
         var split=unitsToggle.classList.toggle('is-split');
         unitsToggle.setAttribute('aria-pressed',split?'true':'false');
-        unitsToggle.setAttribute('aria-label',split?'Units by type: 0 new, 0 used. Show total units.':'Total units MTD: 0 total, 0 new, 0 used. Show new and used breakdown.');
+        unitsToggle.setAttribute('aria-label',split?'Units by type: 1 new, 0 used. Show total units.':'Total units MTD: 1 total, 1 new, 0 used. Show new and used breakdown.');
       }
       unitsToggle.addEventListener('click',toggleUnits);
       unitsToggle.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleUnits()}});
@@ -809,6 +840,106 @@
         document.getElementById('personList').innerHTML=html;
       }
       renderPeople();renderList();
+    })();
+  </script>
+  <script>
+    /* Month snapshots — archived final months behind the LIVE dropdown.
+       November: final Nov 30, 2026 pull (sales log, eLEADS, Purple Cloud, DealersLink).
+       October: final Oct 31 sales log pulled Nov 1, 2026. Board launched October 2026 — no September snapshot exists. */
+    (function(){
+      function money(n){var neg=n<0;var s=Math.abs(n).toLocaleString('en-US');return (neg?'-$':'$')+s}
+      var MONTHS={
+        nov:{
+          label:'NOV 2026 — FINAL', kicker:'WAR ROOM - NOVEMBER 2026 - FINAL - 25 OF 25 SELLING DAYS',
+          banner:'November 2026 — month-end final. This is how the month closed, not a live feed.',
+          units:24,newUnits:10,usedUnits:14,total:107077,front:63018,back:44059,
+          newTotal:88051,newFront:53227,newBack:34824,usedTotal:19026,usedFront:9790,usedBack:9235,
+          newMake:'BMW 5 / $42,301 · Mercedes-Benz 4 / $40,470 · Volvo 1 / $5,281',
+          usedMake:'BMW 6 / $11,828 · Volvo 5 / $715 · Mercedes-Benz 1 / $3,936 · Cadillac 1 / $3,306 · VW 1 / -$759',
+          sold:[
+            {n:'Pirooz Arabi',u:'7.5',g:44224,sub:'Total gross · month-end final'},
+            {n:'Justin Henry',u:'6.5',g:31678,sub:'Total gross · month-end final'},
+            {n:'David Ripley',u:'9',g:30426,sub:'Total gross · month-end final'},
+            {n:'House',u:'1',g:750,sub:'House deal · needed for the team total to foot'}],
+          activity:[
+            ['Justin Henry',6,11,32,3,116,288],['David Ripley',10,3,40,9,147,488],['Pirooz Arabi',4,10,35,17,110,433],
+            ['Isaiah Contreras',0,0,3,4,37,49],['Ashton Brown',0,0,0,4,97,9],['Elias David',4,1,5,1,43,172],['Tim Saunders',0,0,0,0,20,96]],
+          actTeam:[24,25,115,38,570,1535],
+          inventory:'125 total for sale — 77 new (BMW 39 · Mercedes-Benz 21 · Volvo 17) · 48 used. Oldest used: 2026 BMW XM Label LLB4039, 471 days. Used Health Report (51 units incl. wholesale): Under 20 days 6 · $75,938 — 20–50 days 14 · $525,775 — Over 50 days 31 · $1,463,980 — All 51 · avg $40,504 · $2,065,693 total · avg age 88 days.',
+          leads:'183 records in the Nov 1–30 eLEADS builder pull — Active 140 · Inactive 28 · Sold 15. Stage: New 37 · Working 76 · Engaged 17 · Negotiation 8 · Appointment 2 · Sold 15. Working-client board list: 139 — Arabi 46 · Henry 39 · Ripley 36 · Elias David 10 · Contreras 5 · Brown 3. By vehicle: New BMW 30 · New Mercedes-Benz 13 · New Volvo 8 · Used 61 · No vehicle pinned 27.',
+          footnote:'Snapshot source: Nov 30, 2026 pulls — November 2026 sales log (24 units · $107,077, foots above), eLEADS Nov 1–30, Purple Cloud Nov 1–30, DealersLink Nov 30. Sold Units lists the active salespeople only, plus the 1 House deal so the team total foots to the month total; managers appear in Activity only.'
+        },
+        oct:{
+          label:'OCT 2026 — FINAL', kicker:'WAR ROOM - OCTOBER 2026 - FINAL - MONTH CLOSED OCT 31',
+          banner:'October 2026 — month-end final. This is how the month closed, not a live feed.',
+          units:28,newUnits:14,usedUnits:14,total:156427,front:109085,back:47342,
+          newTotal:104349,newFront:72194,newBack:32155,usedTotal:52078,usedFront:36891,usedBack:15187,
+          newMake:'BMW 8 / $67,106 · Mercedes-Benz 4 / $22,517 · Volvo 2 / $14,726',
+          usedMake:'BMW 6 / $34,353 · Mercedes-Benz 3 / -$386 · Volvo 1 / $6,795 · Other 4 / $11,315',
+          sold:[
+            {n:'Justin Henry',u:'13',g:89821,sub:'Front $56,941 · Back $32,881'},
+            {n:'David Ripley',u:'6.5',g:35851,sub:'Front $28,583 · Back $7,268'},
+            {n:'Pirooz Arabi',u:'8.5',g:30755,sub:'Front $23,562 · Back $7,193'}],
+          activity:null,actTeam:null,
+          inventory:'Last verified inventory for October (Oct 28–29 pull): 121 total — 75 new (BMW 34 · Mercedes-Benz 24 · Volvo 17) · 46 used. A final Oct 31 inventory pull was not saved with the October close-out.',
+          leads:'October activity and leads finals were not pulled in the saved October close-out — the close-out was the Oct 31 sales log only. No October lead numbers are shown rather than carrying another month forward.',
+          footnote:'Snapshot source: October 2026 sales log final through Oct 31, pulled Nov 1, 2026 (28 units · $156,427; salesperson units and gross foot to the month total). Inventory line is the last verified October pull, labeled with its date. Sold Units lists the active salespeople only.'
+        }
+      };
+      function avg(t,u){return u?Math.round(t/u):0}
+      function render(m){
+        var h='';
+        h+='<div class="metrics">'
+          +'<article class="card metric metric-units"><div class="units-summary"><span class="metric-label">Total units — final</span><div class="metric-value">'+m.units+'</div><span class="metric-sub">New <strong>'+m.newUnits+'</strong> · Used <strong>'+m.usedUnits+'</strong></span></div></article>'
+          +'<article class="card metric metric-total"><span class="metric-label">Total gross — final</span><div class="metric-value">'+money(m.total)+'</div><span class="metric-sub">Front <strong>'+money(m.front)+'</strong> · back <strong>'+money(m.back)+'</strong> · Avg <strong>'+money(avg(m.total,m.units))+'</strong> per unit</span></article>'
+          +'<article class="card metric metric-new"><span class="metric-label">New gross — final</span><div class="metric-value">'+money(m.newTotal)+'</div><span class="metric-sub">Front <strong>'+money(m.newFront)+'</strong> · back <strong>'+money(m.newBack)+'</strong> · <strong>'+m.newUnits+'</strong> units · Avg <strong>'+money(avg(m.newTotal,m.newUnits))+'</strong></span></article>'
+          +'<article class="card metric metric-used"><span class="metric-label">Used gross — final</span><div class="metric-value">'+money(m.usedTotal)+'</div><span class="metric-sub">Front <strong>'+money(m.usedFront)+'</strong> · back <strong>'+money(m.usedBack)+'</strong> · <strong>'+m.usedUnits+'</strong> units · Avg <strong>'+money(avg(m.usedTotal,m.usedUnits))+'</strong></span></article>'
+          +'</div>';
+        h+='<div class="split-grid" style="margin-top:14px"><article class="card card-pad span-12"><div class="card-head"><div><span class="section-label">Sold by make — final</span><h2 class="card-title">New &amp; Used By Make</h2></div></div>'
+          +'<p class="glance-line">New<strong>'+m.newMake+'</strong></p><p class="glance-line">Used<strong>'+m.usedMake+'</strong></p></article></div>';
+        var rows=m.sold.map(function(r,i){return '<div class="rep"><span class="rank">0'+(i+1)+'</span><div><strong>'+r.n+'</strong><small>'+r.sub+'</small></div><span class="rep-units">'+r.u+'<small>UNITS</small></span><span class="rep-total">'+money(r.g)+'</span></div>'}).join('');
+        h+='<div class="split-grid" style="margin-top:14px"><article class="card card-pad span-12"><div class="card-head"><div><span class="section-label">Sold Units · active salespeople only · ranked by total gross</span><h2 class="card-title">Sold Units</h2></div></div><div class="rep-list">'+rows
+          +'<div class="rep" style="border-top:2px solid var(--line)"><span class="rank">TEAM</span><div><strong>Team total</strong><small>Front '+money(m.front)+' · Back '+money(m.back)+'</small></div><span class="rep-units">'+m.units+'<small>UNITS</small></span><span class="rep-total">'+money(m.total)+'</span></div></div></article></div>';
+        if(m.activity){
+          var arows=m.activity.map(function(r){return '<div class="act-row"><span class="act-name">'+r[0]+'</span><span class="act-stat" data-label="SHOWROOM">'+r[1]+'</span><span class="act-stat" data-label="PHONE">'+r[2]+'</span><span class="act-stat" data-label="INTERNET">'+r[3]+'</span><span class="act-stat" data-label="APPTS">'+r[4]+'</span><span class="act-stat" data-label="CALLS">'+r[5]+'</span><span class="act-stat" data-label="TEXTS">'+r[6]+'</span></div>'}).join('');
+          var t=m.actTeam;
+          h+='<div class="split-grid" style="margin-top:14px"><article class="card card-pad span-12"><div class="card-head"><div><span class="section-label">Activity — eLEADS ups &amp; Purple Cloud calls/texts, full month</span><h2 class="card-title">Activity</h2></div></div><div class="activity"><div class="act-row act-head" aria-hidden="true"><span class="act-name"></span><span>SHOWROOM</span><span>PHONE</span><span>INTERNET</span><span>APPTS</span><span>CALLS</span><span>TEXTS</span></div>'+arows
+            +'<div class="act-row team"><span class="act-name">TEAM</span><span class="act-stat" data-label="SHOWROOM">'+t[0]+'</span><span class="act-stat" data-label="PHONE">'+t[1]+'</span><span class="act-stat" data-label="INTERNET">'+t[2]+'</span><span class="act-stat" data-label="APPTS">'+t[3]+'</span><span class="act-stat" data-label="CALLS">'+t[4]+'</span><span class="act-stat" data-label="TEXTS">'+t[5]+'</span></div></div></article></div>';
+        }
+        h+='<div class="split-grid" style="margin-top:14px"><article class="card card-pad span-12"><div class="card-head"><div><span class="section-label">Inventory</span><h2 class="card-title">Inventory At Month-End</h2></div></div><p class="metric-sub" style="font-size:16px">'+m.inventory+'</p></article>'
+          +'<article class="card card-pad span-12"><div class="card-head"><div><span class="section-label">Leads</span><h2 class="card-title">Leads — Month Summary</h2></div></div><p class="metric-sub" style="font-size:16px">'+m.leads+'</p></article></div>';
+        return h;
+      }
+      var btn=document.getElementById('monthBtn'),menu=document.getElementById('monthMenu'),label=document.getElementById('monthBtnLabel');
+      var tabsNav=document.getElementById('tabsNav'),snap=document.getElementById('snapshot'),kicker=document.getElementById('kickerLine');
+      var liveKicker=kicker.textContent;
+      function closeMenu(){menu.classList.remove('open');btn.setAttribute('aria-expanded','false')}
+      btn.addEventListener('click',function(e){e.stopPropagation();var open=menu.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false')});
+      document.addEventListener('click',function(e){if(!menu.contains(e.target))closeMenu()});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
+      function showLive(){
+        btn.classList.remove('is-archived');label.textContent='LIVE';kicker.textContent=liveKicker;
+        snap.classList.remove('active');tabsNav.style.display='';
+        document.querySelectorAll('.view').forEach(function(v){if(v.id!=='snapshot')v.classList.remove('active')});
+        document.getElementById('overview').classList.add('active');
+        document.querySelectorAll('.tab').forEach(function(t){var on=t.dataset.view==='overview';t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false')});
+        menu.querySelectorAll('.month-opt').forEach(function(o){var on=o.dataset.month==='live';o.classList.toggle('sel',on);o.setAttribute('aria-selected',on?'true':'false')});
+        window.scrollTo({top:0,behavior:'smooth'});
+      }
+      function showMonth(key){
+        var m=MONTHS[key];if(!m)return;
+        btn.classList.add('is-archived');label.textContent=m.label;kicker.textContent=m.kicker;
+        document.getElementById('snapBannerText').textContent=m.banner;
+        document.getElementById('snapBannerTitle').textContent=m.label+' — SNAPSHOT';
+        document.getElementById('snapshotBody').innerHTML=render(m);
+        document.getElementById('snapFootnote').textContent=m.footnote;
+        document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
+        tabsNav.style.display='none';snap.classList.add('active');
+        menu.querySelectorAll('.month-opt').forEach(function(o){var on=o.dataset.month===key;o.classList.toggle('sel',on);o.setAttribute('aria-selected',on?'true':'false')});
+        window.scrollTo({top:0,behavior:'smooth'});
+      }
+      menu.querySelectorAll('.month-opt').forEach(function(o){o.addEventListener('click',function(){closeMenu();if(o.dataset.month==='live')showLive();else showMonth(o.dataset.month)})});
+      document.getElementById('backLiveBtn').addEventListener('click',showLive);
     })();
   </script>
 
