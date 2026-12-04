@@ -563,7 +563,7 @@
         <button type="button" class="month-btn" id="monthBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select month: Live December 2026, or a final month snapshot"><span class="pulse" aria-hidden="true"></span><span id="monthBtnLabel">LIVE</span><span class="chev" aria-hidden="true">▾</span></button>
         <div class="month-menu" id="monthMenu" role="listbox" aria-label="Month snapshots">
           <button type="button" class="month-opt sel" data-month="live" role="option" aria-selected="true"><span><span class="mo-name">December 2026</span><span class="mo-sub">Current month · Day 4 of 27</span></span><span class="mo-tag">LIVE</span></button>
-          <button type="button" class="month-opt" data-month="nov" role="option" aria-selected="false"><span><span class="mo-name">November 2026</span><span class="mo-sub">Nov 26 final snap · 23 units · $106,327</span></span><span class="mo-tag final">FINAL</span></button>
+          <button type="button" class="month-opt" data-month="nov" role="option" aria-selected="false"><span><span class="mo-name">November 2026</span><span class="mo-sub">Nov 26 final snap · 24 units · $107,077</span></span><span class="mo-tag final">FINAL</span></button>
           <button type="button" class="month-opt" data-month="oct" role="option" aria-selected="false"><span><span class="mo-name">October 2026</span><span class="mo-sub">Month-end final · 28 units · $156,427</span></span><span class="mo-tag final">FINAL</span></button>
         </div>
       </div>
@@ -904,23 +904,23 @@
        November: REBUILT Dec 3, 2026 from the November 2026 sales log as read that day
        (the log was edited after the Nov 30 freeze). The log credits four rows to House,
        all ARI Fleet LT deals at $750 front / $0 back, but stock 1588451 appears twice
-       (deals 114447 and 114454) and is counted ONCE: House = 3 deals / $2,250, month =
-       23 units / $106,327. eLEADS, Purple Cloud and DealersLink lines are the Nov 30 pull.
+       (deals 114447 and 114454) and BOTH count per Elias (Dec 4): House = 4 deals / $3,000, month =
+       24 units / $107,077. eLEADS, Purple Cloud and DealersLink lines are the Nov 30 pull.
        October: final Oct 31 sales log pulled Nov 1, 2026. Board launched October 2026 — no September snapshot exists. */
     (function(){
       function money(n){var neg=n<0;var s=Math.abs(n).toLocaleString('en-US');return (neg?'-$':'$')+s}
       var MONTHS={
         nov:{
           label:'NOV 26 — FINAL SNAP', kicker:'WAR ROOM - NOVEMBER 2026 - NOV 26 FINAL SNAP',
-          banner:'', checkNote:'Log check: the November log lists 24 rows — stock 1588451 (ARI Fleet) appears twice and is counted once, so the month stands at <strong>23 units</strong>, not 24.',
-          units:23,newUnits:10,usedUnits:13,total:106327,front:62268,back:44059,
-          newTotal:88051,newFront:53227,newBack:34824,usedTotal:18276,usedFront:9041,usedBack:9235,
+          banner:'', checkNote:'Log check: the November log lists 24 rows — stock 1588451 (ARI Fleet) is booked twice (deals 114447 and 114454) and both bookings count per Elias (Dec 4), so the month stands at <strong>24 units</strong>.',
+          units:24,newUnits:10,usedUnits:14,total:107077,front:63018,back:44059,
+          newTotal:88051,newFront:53227,newBack:34824,usedTotal:19026,usedFront:9791,usedBack:9235,
           newMake:'BMW 5 / $42,300 · Mercedes-Benz 4 / $40,470 · Volvo 1 / $5,281',
-          usedMake:'BMW 6 / $11,828 · Volvo 4 / -$35 · Mercedes-Benz 1 / $3,936 · Cadillac 1 / $3,306 · VW 1 / -$759',
+          usedMake:'BMW 6 / $11,828 · Volvo 5 / $715 · Mercedes-Benz 1 / $3,936 · Cadillac 1 / $3,306 · VW 1 / -$759',
           makes:[
             {name:'BMW',cls:'bmw',nu:5,ng:42300,uu:6,ug:11828},
             {name:'Mercedes-Benz',cls:'benz',nu:4,ng:40470,uu:1,ug:3936},
-            {name:'Volvo',cls:'volvo',nu:1,ng:5281,uu:4,ug:-35},
+            {name:'Volvo',cls:'volvo',nu:1,ng:5281,uu:5,ug:715},
             {name:'Other',cls:'other',nu:null,ng:null,uu:2,ug:2547}],
           sold:[
             {n:'David Ripley',u:'8',g:29675,sub:'Total gross',cls:'david'},
