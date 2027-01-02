@@ -84,8 +84,8 @@
     .updated-line{margin:14px 2px 0;color:var(--muted);font:500 11px/1.5 "IBM Plex Mono",monospace;letter-spacing:.06em}
     /* Source strip — thin rule with a status dot per data source */
     .source-strip{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:10px 2px 0;padding-top:10px;border-top:1px solid var(--line);font:500 10.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.07em;color:var(--muted)}
-    .src{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-    .src-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+    .src{display:inline-flex;align-items:flex-start;gap:7px;min-width:0;max-width:100%}
+    .src-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;margin-top:2px}
     .src-dot.ok{background:var(--lime);box-shadow:0 0 6px rgba(57,218,136,.7)}
     .src-dot.blocked{background:var(--amber);box-shadow:0 0 6px rgba(255,118,38,.7)}
     .src .src-name{font-weight:600;color:var(--text);letter-spacing:.1em}
@@ -557,13 +557,13 @@
     <section class="command" aria-labelledby="page-title">
       <div>
         <h1 id="page-title">BERGLUND LUXURY LYNCHBURG</h1>
-        <p class="kicker">BMW · MERCEDES-BENZ · VOLVO<br><span id="kickerLine">WAR ROOM - JANUARY 2027 - DAY 1 OF 26</span></p>
+        <p class="kicker">BMW · MERCEDES-BENZ · VOLVO<br><span id="kickerLine">WAR ROOM - JANUARY 2027 - DAY 2 OF 26</span></p>
       </div>
       <div class="month-wrap">
         <button type="button" class="month-btn" id="monthBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select month: Live January 2027, or a final month snapshot"><span class="pulse" aria-hidden="true"></span><span id="monthBtnLabel">LIVE</span><span class="chev" aria-hidden="true">▾</span></button>
         <div class="month-menu" id="monthMenu" role="listbox" aria-label="Month snapshots">
-          <button type="button" class="month-opt sel" data-month="live" role="option" aria-selected="true"><span><span class="mo-name">January 2027</span><span class="mo-sub">Current month · Day 1 of 26</span></span><span class="mo-tag">LIVE</span></button>
-          <button type="button" class="month-opt" data-month="dec" role="option" aria-selected="false"><span><span class="mo-name">December 2026</span><span class="mo-sub">Dec 31 final · 24 units · $76,438</span></span><span class="mo-tag final">FINAL</span></button>
+          <button type="button" class="month-opt sel" data-month="live" role="option" aria-selected="true"><span><span class="mo-name">January 2027</span><span class="mo-sub">Current month · Day 2 of 26</span></span><span class="mo-tag">LIVE</span></button>
+          <button type="button" class="month-opt" data-month="dec" role="option" aria-selected="false"><span><span class="mo-name">December 2026</span><span class="mo-sub">Dec 31 final · 27 units · $91,494</span></span><span class="mo-tag final">FINAL</span></button>
           <button type="button" class="month-opt" data-month="nov" role="option" aria-selected="false"><span><span class="mo-name">November 2026</span><span class="mo-sub">Nov 26 final snap · 23 units · $106,327</span></span><span class="mo-tag final">FINAL</span></button>
           <button type="button" class="month-opt" data-month="oct" role="option" aria-selected="false"><span><span class="mo-name">October 2026</span><span class="mo-sub">Month-end final · 28 units · $156,427</span></span><span class="mo-tag final">FINAL</span></button>
         </div>
@@ -583,7 +583,7 @@
           <div class="units-summary">
             <span class="metric-label">Total units MTD</span>
             <div class="metric-value">0</div>
-            <span class="metric-sub">Through day <strong>1</strong> of <strong>26</strong> - Pace <strong>0</strong></span>
+            <span class="metric-sub">Through day <strong>2</strong> of <strong>26</strong> - Pace <strong>0</strong></span>
             <span class="tap">TAP FOR NEW / USED ›</span>
           </div>
           <div class="units-breakdown" aria-live="polite">
@@ -612,19 +612,19 @@
         </article>
       </div>
       <p class="glance-line">Deals working<strong>0</strong></p>
-      <p class="updated-line">Updated Jan 1, 2027</p>
+      <p class="updated-line">Updated Jan 2, 2027</p>
       <div class="source-strip" role="list" aria-label="Data sources for this update">
-        <span class="src" role="listitem"><span class="src-dot ok" aria-hidden="true"></span><span class="src-name">SL</span> Sales Log · Jan 2027 · no January log found in Drive search Jan 1 - month starts at $0</span>
-        <span class="src" role="listitem"><span class="src-dot ok" aria-hidden="true"></span><span class="src-name">EL</span> eLEADS · Jan 1 · pulled Jan 1</span>
-        <span class="src" role="listitem"><span class="src-dot ok" aria-hidden="true"></span><span class="src-name">PC</span> Purple Cloud · Jan 1 MTD · pulled Jan 1</span>
-        <span class="src" role="listitem"><span class="src-dot ok" aria-hidden="true"></span><span class="src-name">DL</span> DealersLink · pulled Jan 1</span>
+        <span class="src" role="listitem"><span class="src-dot ok" aria-hidden="true"></span><span class="src-name">SL</span> Sales Log · Jan 1-2 · pulled Jan 2 (read by ID - 0 deals logged)</span>
+        <span class="src" role="listitem"><span class="src-dot ok" aria-hidden="true"></span><span class="src-name">EL</span> eLEADS · Jan 1-2 · pulled Jan 2</span>
+        <span class="src" role="listitem"><span class="src-dot ok" aria-hidden="true"></span><span class="src-name">PC</span> Purple Cloud · Jan 1 MTD · pulled Jan 1 (carried forward Jan 2 - sign-in blocked at emailed code)</span>
+        <span class="src" role="listitem"><span class="src-dot ok" aria-hidden="true"></span><span class="src-name">DL</span> DealersLink · pulled Jan 2</span>
       </div>
     </section>
 
     <section id="new" class="view">
       <div class="split-grid">
         <article class="card card-pad span-12">
-          <div class="card-head"><div><span class="section-label">Summary · January MTD</span><h2 class="card-title">New At A Glance</h2></div><span class="tap">SALES LOG - JAN 1</span></div>
+          <div class="card-head"><div><span class="section-label">Summary · January MTD</span><h2 class="card-title">New At A Glance</h2></div><span class="tap">SALES LOG - JAN 2</span></div>
           <div class="tile-grid">
             <div class="tile"><span class="tile-label">New units in stock</span><span class="tile-num c-blue">72</span></div>
             <div class="tile"><span class="tile-label">New sold MTD</span><span class="tile-num">0</span></div>
@@ -640,7 +640,7 @@
           <article class="card inv-card inv-total">
             <div class="inv-top">
               <span class="inv-logo"><img src="assets/berglund-luxury-logo.jpg" alt="Berglund Luxury Lynchburg" width="1500" height="525"></span>
-              <span class="tap">DEALERSLINK - JAN 1</span>
+              <span class="tap">DEALERSLINK - JAN 2</span>
             </div>
             <h2 class="inv-name">Total inventory</h2>
             <div class="inv-num">113</div>
@@ -649,7 +649,7 @@
           <article class="card inv-card inv-bmw">
             <div class="inv-top">
               <svg class="inv-badge" viewBox="0 0 40 40" role="img" aria-label="BMW"><circle cx="20" cy="20" r="18.5" fill="#0d1015" stroke="#4a5568" stroke-width="1.5"/><circle cx="20" cy="20" r="11" fill="#eef1f6"/><path d="M20 20 L20 9 A11 11 0 0 1 31 20 Z" fill="#2e9be6"/><path d="M20 20 L20 31 A11 11 0 0 1 9 20 Z" fill="#2e9be6"/><circle cx="20" cy="20" r="11" fill="none" stroke="#4a5568" stroke-width="1"/><text x="11.5" y="10.5" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6" font-weight="600" fill="#dfe6f2">B</text><text x="20" y="8" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6" font-weight="600" fill="#dfe6f2">M</text><text x="28.5" y="10.5" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6" font-weight="600" fill="#dfe6f2">W</text></svg>
-              <span class="tap">DEALERSLINK - JAN 1</span>
+              <span class="tap">DEALERSLINK - JAN 2</span>
             </div>
             <h2 class="inv-name">New BMW</h2>
             <div class="inv-num">37</div>
@@ -658,7 +658,7 @@
           <article class="card inv-card inv-benz">
             <div class="inv-top">
               <svg class="inv-badge" viewBox="0 0 40 40" role="img" aria-label="Mercedes-Benz"><defs><linearGradient id="blkChromeCard" gradientUnits="userSpaceOnUse" x1="7" y1="3" x2="31" y2="37"><stop offset="0" stop-color="#f4f7fa"/><stop offset=".28" stop-color="#a7b2bd"/><stop offset=".5" stop-color="#39424b"/><stop offset=".68" stop-color="#10141a"/><stop offset="1" stop-color="#7e8a95"/></linearGradient><linearGradient id="blkStarCard" gradientUnits="userSpaceOnUse" x1="20" y1="3" x2="20" y2="30"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#d9e1e8"/><stop offset=".62" stop-color="#8b98a4"/><stop offset=".85" stop-color="#c9d3dc"/><stop offset="1" stop-color="#67727d"/></linearGradient><linearGradient id="blkFaceCard" gradientUnits="userSpaceOnUse" x1="20" y1="2" x2="20" y2="38"><stop offset="0" stop-color="#31383f"/><stop offset=".5" stop-color="#0d1014"/><stop offset="1" stop-color="#05070a"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="url(#blkFaceCard)" stroke="url(#blkChromeCard)" stroke-width="2.2"/><path fill="url(#blkStarCard)" stroke="#eef3f7" stroke-width=".55" stroke-opacity=".9" stroke-linejoin="round" d="M18.2 20.6 L20 3.2 L21.8 20.6 Z M19.05 18.35 L5.7 28.3 L20.95 21.65 Z M20.95 18.35 L34.3 28.3 L19.05 21.65 Z"/><circle cx="20" cy="20" r="2.3" fill="url(#blkStarCard)"/><ellipse cx="14.5" cy="9" rx="6.5" ry="2.8" transform="rotate(-24 14.5 9)" fill="#ffffff" opacity=".13"/></svg>
-              <span class="tap">DEALERSLINK - JAN 1</span>
+              <span class="tap">DEALERSLINK - JAN 2</span>
             </div>
             <h2 class="inv-name">New Mercedes</h2>
             <div class="inv-num">21</div>
@@ -667,7 +667,7 @@
           <article class="card inv-card inv-volvo">
             <div class="inv-top">
               <svg class="inv-badge" viewBox="0 0 40 40" role="img" aria-label="Volvo"><defs><linearGradient id="volvoChromeCard" gradientUnits="userSpaceOnUse" x1="6" y1="4" x2="30" y2="34"><stop offset="0" stop-color="#f2f5f8"/><stop offset=".45" stop-color="#8b95a1"/><stop offset=".75" stop-color="#39404a"/><stop offset="1" stop-color="#c3ccd4"/></linearGradient><linearGradient id="volvoFaceCard" gradientUnits="userSpaceOnUse" x1="18" y1="8" x2="18" y2="36"><stop offset="0" stop-color="#2b3038"/><stop offset=".5" stop-color="#0a0c10"/><stop offset="1" stop-color="#05070a"/></linearGradient></defs><circle cx="18" cy="22" r="13" fill="url(#volvoFaceCard)" stroke="url(#volvoChromeCard)" stroke-width="2.2"/><g stroke="url(#volvoChromeCard)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="23.5" y1="16.5" x2="34" y2="6"/><path d="M28.6 5.4 L34.6 5.4 L34.6 11.4"/></g><rect x="5" y="18.4" width="26" height="7.4" fill="url(#volvoChromeCard)"/><text x="18" y="24.4" text-anchor="middle" font-family="IBM Plex Sans Condensed,sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.1" fill="#0a0e13">VOLVO</text></svg>
-              <span class="tap">DEALERSLINK - JAN 1</span>
+              <span class="tap">DEALERSLINK - JAN 2</span>
             </div>
             <h2 class="inv-name">New Volvo</h2>
             <div class="inv-num">14</div>
@@ -675,9 +675,9 @@
           </article>
         </div>
         <article class="card card-pad span-12">
-          <div class="card-head"><div><span class="section-label">New-car deals</span><h2 class="card-title">Every new deal · front &amp; back</h2></div><span class="tap">SALES LOG - JAN 1</span></div>
+          <div class="card-head"><div><span class="section-label">New-car deals</span><h2 class="card-title">Every new deal · front &amp; back</h2></div><span class="tap">SALES LOG - JAN 2</span></div>
           <div class="deal-list">
-            <div class="deal deal-head" aria-hidden="true"><div>DEAL</div><div class="deal"><div><div class="deal-title">No January new deals yet</div><div class="deal-meta">JANUARY 2027 OPENS JAN 1 - NO JANUARY SALES LOG WAS FOUND IN THE DRIVE TITLE SEARCH ON JAN 1, SO THE MONTH STARTS AT $0</div></div><div class="deal-num" data-label="FRONT">$0</div><div class="deal-num" data-label="BACK">$0</div><div class="deal-num" data-label="TOTAL">$0</div></div><div class="deal deal-total"><div><div class="deal-title">New total · 0 units</div><div class="deal-meta">AVG $0 PER UNIT</div></div><div class="deal-num" data-label="FRONT">$0</div><div class="deal-num" data-label="BACK">$0</div><div class="deal-num" data-label="TOTAL">$0</div></div></div>
+            <div class="deal deal-head" aria-hidden="true"><div>DEAL</div><div class="deal"><div><div class="deal-title">No January new deals yet</div><div class="deal-meta">JANUARY 2027 - SALES LOG READ JAN 2 BY ID - NO DEALS LOGGED YET THIS MONTH</div></div><div class="deal-num" data-label="FRONT">$0</div><div class="deal-num" data-label="BACK">$0</div><div class="deal-num" data-label="TOTAL">$0</div></div><div class="deal deal-total"><div><div class="deal-title">New total · 0 units</div><div class="deal-meta">AVG $0 PER UNIT</div></div><div class="deal-num" data-label="FRONT">$0</div><div class="deal-num" data-label="BACK">$0</div><div class="deal-num" data-label="TOTAL">$0</div></div></div>
         </article>
       </div>
     </section>
@@ -685,24 +685,24 @@
     <section id="used" class="view">
       <div class="split-grid">
         <article class="card card-pad span-12">
-          <div class="card-head"><div><span class="section-label">Summary · January MTD</span><h2 class="card-title">Used At A Glance</h2></div><span class="tap">SALES LOG - JAN 1</span></div>
+          <div class="card-head"><div><span class="section-label">Summary · January MTD</span><h2 class="card-title">Used At A Glance</h2></div><span class="tap">SALES LOG - JAN 2</span></div>
           <div class="tile-grid">
             <div class="tile"><span class="tile-label">Used units sold</span><span class="tile-num c-blue">0</span></div>
             <div class="tile"><span class="tile-label">For sale</span><span class="tile-num c-orange">41</span></div>
             <div class="tile"><span class="tile-label">MTD used gross</span><span class="tile-num c-green">$0</span></div>
             <div class="tile"><span class="tile-label">Front</span><span class="tile-num negative">$0</span></div>
             <div class="tile"><span class="tile-label">Back</span><span class="tile-num positive">$0</span></div>
-            <div class="tile"><span class="tile-label">Average age</span><span class="tile-num sm">75 days</span><span class="tile-cap">Health Report headline - Jan 1</span></div>
-            <div class="tile"><span class="tile-label">Oldest in stock</span><span class="tile-num sm c-red">305 days</span><span class="tile-cap">2026 Volvo XC60 B5 Plus · LLL6377</span></div>
-            <div class="tile"><span class="tile-label">Avg investment</span><span class="tile-num sm">$39,031</span><span class="tile-cap">Health Report - Jan 1</span></div>
-            <div class="tile"><span class="tile-label">Total investment</span><span class="tile-num sm" style="font-size:clamp(15px,4.2vw,22px)">$1,639,314</span><span class="tile-cap">Health Report - Jan 1</span></div>
+            <div class="tile"><span class="tile-label">Average age</span><span class="tile-num sm">76 days</span><span class="tile-cap">Health Report headline - Jan 2</span></div>
+            <div class="tile"><span class="tile-label">Oldest in stock</span><span class="tile-num sm c-red">306 days</span><span class="tile-cap">2026 Volvo XC60 B5 Plus · LLL6377</span></div>
+            <div class="tile"><span class="tile-label">Avg investment</span><span class="tile-num sm">$39,031</span><span class="tile-cap">Health Report - Jan 2</span></div>
+            <div class="tile"><span class="tile-label">Total investment</span><span class="tile-num sm" style="font-size:clamp(15px,4.2vw,22px)">$1,639,314</span><span class="tile-cap">Health Report - Jan 2</span></div>
           </div>
           <p class="glance-line">Deals working (used)<strong>0</strong></p>
           <p class="glance-line">Sold by make<strong>No January used deals yet</strong></p>
-          <p class="glance-line">Oldest in stock - LLL6377 - 2026 Volvo XC60 B5 Plus - DealersLink Jan 1<strong>305 days</strong></p>
+          <p class="glance-line">Oldest in stock - LLL6377 - 2026 Volvo XC60 B5 Plus - DealersLink Jan 2<strong>306 days</strong></p>
         </article>
         <article class="card card-pad span-12">
-          <div class="card-head"><div><span class="section-label">Inventory · age &amp; investment</span><h2 class="card-title">USED HEALTH REPORT - JAN 1, 2027</h2></div><span class="tap">DEALERSLINK - JAN 1</span></div>
+          <div class="card-head"><div><span class="section-label">Inventory · age &amp; investment</span><h2 class="card-title">USED HEALTH REPORT - JAN 2, 2027</h2></div><span class="tap">DEALERSLINK - JAN 2</span></div>
           <table class="health-table">
             <thead><tr><th scope="col">Age</th><th scope="col">Units</th><th scope="col">Avg investment</th><th scope="col">Total investment</th></tr></thead>
             <tbody>
@@ -712,9 +712,9 @@
               <tr class="total"><td>ALL UNITS</td><td>42</td><td>$39,031</td><td>$1,639,314</td></tr>
             </tbody>
           </table>
-          <p class="footnote" style="margin:12px 0 0">Health Report counts 42 units vs 41 For Sale — both as shown by DealersLink Jan 1 (the health make chart shows 14 BMW vs 13 BMW in the For Sale list). Source: DealersLink Used Inventory Health Report, pulled Jan 1, 2027.</p>
+          <p class="footnote" style="margin:12px 0 0">Health Report counts 42 units vs 41 For Sale — both as shown by DealersLink Jan 2 (the health make chart shows 14 BMW vs 13 BMW in the For Sale list). Source: DealersLink Used Inventory Health Report, pulled Jan 2, 2027.</p>
         </article>
-        <div class="used-make-row" aria-label="Used inventory by make — DealersLink, Jan 1">
+        <div class="used-make-row" aria-label="Used inventory by make — DealersLink, Jan 2">
           <article class="card mini-make inv-bmw">
             <svg class="inv-badge" viewBox="0 0 40 40" role="img" aria-label="BMW"><circle cx="20" cy="20" r="18.5" fill="#0d1015" stroke="#4a5568" stroke-width="1.5"/><circle cx="20" cy="20" r="11" fill="#eef1f6"/><path d="M20 20 L20 9 A11 11 0 0 1 31 20 Z" fill="#2e9be6"/><path d="M20 20 L20 31 A11 11 0 0 1 9 20 Z" fill="#2e9be6"/><circle cx="20" cy="20" r="11" fill="none" stroke="#4a5568" stroke-width="1"/><text x="11.5" y="10.5" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6" font-weight="600" fill="#dfe6f2">B</text><text x="20" y="8" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6" font-weight="600" fill="#dfe6f2">M</text><text x="28.5" y="10.5" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6" font-weight="600" fill="#dfe6f2">W</text></svg>
             <h3 class="mini-name">Used BMW</h3>
@@ -739,9 +739,9 @@
           </article>
         </div>
         <article class="card card-pad span-12">
-          <div class="card-head"><div><span class="section-label">Used-car deals</span><h2 class="card-title">Every used deal · front &amp; back</h2></div><span class="tap">SALES LOG - JAN 1</span></div>
+          <div class="card-head"><div><span class="section-label">Used-car deals</span><h2 class="card-title">Every used deal · front &amp; back</h2></div><span class="tap">SALES LOG - JAN 2</span></div>
           <div class="deal-list">
-            <div class="deal deal-head" aria-hidden="true"><div>DEAL</div><div class="deal"><div><div class="deal-title">No January used deals yet</div><div class="deal-meta">JANUARY 2027 OPENS JAN 1 - NO JANUARY SALES LOG WAS FOUND IN THE DRIVE TITLE SEARCH ON JAN 1, SO THE MONTH STARTS AT $0</div></div><div class="deal-num" data-label="FRONT">$0</div><div class="deal-num" data-label="BACK">$0</div><div class="deal-num" data-label="TOTAL">$0</div></div><div class="deal deal-total"><div><div class="deal-title">Used total · 0 units</div><div class="deal-meta">FRONT $0 · BACK $0</div></div><div class="deal-num" data-label="FRONT">$0</div><div class="deal-num" data-label="BACK">$0</div><div class="deal-num" data-label="TOTAL">$0</div></div></div>
+            <div class="deal deal-head" aria-hidden="true"><div>DEAL</div><div class="deal"><div><div class="deal-title">No January used deals yet</div><div class="deal-meta">JANUARY 2027 - SALES LOG READ JAN 2 BY ID - NO DEALS LOGGED YET THIS MONTH</div></div><div class="deal-num" data-label="FRONT">$0</div><div class="deal-num" data-label="BACK">$0</div><div class="deal-num" data-label="TOTAL">$0</div></div><div class="deal deal-total"><div><div class="deal-title">Used total · 0 units</div><div class="deal-meta">FRONT $0 · BACK $0</div></div><div class="deal-num" data-label="FRONT">$0</div><div class="deal-num" data-label="BACK">$0</div><div class="deal-num" data-label="TOTAL">$0</div></div></div>
         </article>
       </div>
     </section>
@@ -749,14 +749,14 @@
     <section id="team" class="view">
       <div class="split-grid">
         <article class="card card-pad span-12">
-          <div class="card-head"><div><h2 class="card-title">Sold Units</h2></div><span class="tap">SALES LOG - JAN 1</span></div>
+          <div class="card-head"><div><h2 class="card-title">Sold Units</h2></div><span class="tap">SALES LOG - JAN 2</span></div>
           <div class="rep-list">
             <div class="rep rep-pirooz"><span class="rank"><span class="rank-dot dot-1" aria-hidden="true"></span>01</span><div><strong>Pirooz Arabi</strong><small>Front $0 · Back $0</small></div><span class="rep-units">0<small>UNITS</small></span><span class="rep-total">$0</span></div>
             <div class="rep rep-david"><span class="rank"><span class="rank-dot dot-2" aria-hidden="true"></span>02</span><div><strong>David Ripley</strong><small>Front $0 · Back $0</small></div><span class="rep-units">0<small>UNITS</small></span><span class="rep-total">$0</span></div>
             <div class="rep rep-justin"><span class="rank"><span class="rank-dot dot-3" aria-hidden="true"></span>03</span><div><strong>Justin Henry</strong><small>Front $0 · Back $0</small></div><span class="rep-units">0<small>UNITS</small></span><span class="rep-total">$0</span></div>
             <div class="rep" style="border-top:2px solid var(--line)"><span class="rank">TEAM</span><div><strong>Team total</strong><small>Front $0 · Back $0</small></div><span class="rep-units">0<small>UNITS</small></span><span class="rep-total">$0</span></div>
           </div>
-          <p class="footnote" style="margin:14px 0 0">Sold Units tracks the active salespeople only — Pirooz Arabi, Justin Henry and David Ripley. Managers (Isaiah Contreras, Ashton Brown and Elias David) appear in Activity below, not in Sold Units. January MTD: 0 units · $0. No January 2027 sales log was found in the Drive title search on Jan 1, 2027 and no January ID is known, so the month starts zeroed; the search result is reported as a search gap, not as proof the file does not exist.</p>
+          <p class="footnote" style="margin:14px 0 0">Sold Units tracks the active salespeople only — Pirooz Arabi, Justin Henry and David Ripley. Managers (Isaiah Contreras, Ashton Brown and Elias David) appear in Activity below, not in Sold Units. January MTD: 0 units · $0 — the January 2027 sales log was read directly by ID on Jan 2, 2027 (the Jan 1 Drive title search had missed it) and it logs no deals yet.</p>
         </article>
       </div>
       <div class="split-grid" style="margin-top:14px">
@@ -764,58 +764,62 @@
           <div class="act-totals">
             <p class="glance-line">Showroom<strong>0</strong></p>
             <p class="glance-line">Phone<strong>0</strong></p>
-            <p class="glance-line">Internet<strong>1</strong></p>
-            <p class="glance-line">Appointments<strong>0</strong></p>
+            <p class="glance-line">Internet<strong>4</strong></p>
+            <p class="glance-line">Appointments<strong>2</strong></p>
             <p class="glance-line">Calls<strong>0</strong></p>
             <p class="glance-line">Texts<strong>0</strong></p>
           </div>
           <div class="activity">
             <div class="act-row act-head" aria-hidden="true"><span class="act-name"></span><span>SHOWROOM</span><span>PHONE</span><span>INTERNET</span><span>APPTS</span><span>CALLS</span><span>TEXTS</span></div>
-            <div class="act-row"><span class="act-name">Isaiah Contreras</span><span class="act-stat" data-label="SHOWROOM">0</span><span class="act-stat" data-label="PHONE">0</span><span class="act-stat" data-label="INTERNET">1</span><span class="act-stat" data-label="APPTS">0</span><span class="act-stat" data-label="CALLS">0</span><span class="act-stat" data-label="TEXTS">0</span></div>
-            <div class="act-row team"><span class="act-name">TEAM</span><span class="act-stat" data-label="SHOWROOM">0</span><span class="act-stat" data-label="PHONE">0</span><span class="act-stat" data-label="INTERNET">1</span><span class="act-stat" data-label="APPTS">0</span><span class="act-stat" data-label="CALLS">0</span><span class="act-stat" data-label="TEXTS">0</span></div>
+            <div class="act-row"><span class="act-name">Justin Henry</span><span class="act-stat" data-label="SHOWROOM">0</span><span class="act-stat" data-label="PHONE">0</span><span class="act-stat" data-label="INTERNET">0</span><span class="act-stat" data-label="APPTS">0</span><span class="act-stat" data-label="CALLS">0</span><span class="act-stat" data-label="TEXTS">0</span></div>
+            <div class="act-row"><span class="act-name">David Ripley</span><span class="act-stat" data-label="SHOWROOM">0</span><span class="act-stat" data-label="PHONE">0</span><span class="act-stat" data-label="INTERNET">0</span><span class="act-stat" data-label="APPTS">0</span><span class="act-stat" data-label="CALLS">0</span><span class="act-stat" data-label="TEXTS">0</span></div>
+            <div class="act-row"><span class="act-name">Pirooz Arabi</span><span class="act-stat" data-label="SHOWROOM">0</span><span class="act-stat" data-label="PHONE">0</span><span class="act-stat" data-label="INTERNET">0</span><span class="act-stat" data-label="APPTS">0</span><span class="act-stat" data-label="CALLS">0</span><span class="act-stat" data-label="TEXTS">0</span></div>
+            <div class="act-row"><span class="act-name">Isaiah Contreras</span><span class="act-stat" data-label="SHOWROOM">0</span><span class="act-stat" data-label="PHONE">0</span><span class="act-stat" data-label="INTERNET">2</span><span class="act-stat" data-label="APPTS">1</span><span class="act-stat" data-label="CALLS">0</span><span class="act-stat" data-label="TEXTS">0</span></div>
+            <div class="act-row"><span class="act-name">Elias David</span><span class="act-stat" data-label="SHOWROOM">0</span><span class="act-stat" data-label="PHONE">0</span><span class="act-stat" data-label="INTERNET">2</span><span class="act-stat" data-label="APPTS">1</span><span class="act-stat" data-label="CALLS">0</span><span class="act-stat" data-label="TEXTS">0</span></div>
+            <div class="act-row team"><span class="act-name">TEAM</span><span class="act-stat" data-label="SHOWROOM">0</span><span class="act-stat" data-label="PHONE">0</span><span class="act-stat" data-label="INTERNET">4</span><span class="act-stat" data-label="APPTS">2</span><span class="act-stat" data-label="CALLS">0</span><span class="act-stat" data-label="TEXTS">0</span></div>
             </div>
         </article>
       </div>
       <div id="leads" class="leads-block">
       <div style="margin:26px 0 12px"><span class="section-label">Leads · January</span><h2 class="card-title" style="margin-top:6px">Leads</h2></div>
-      <p class="snapshot-note">January MTD — eLEADS pull Jan 1, 2027 (Jan 1 only, at 6:30 AM): Lead Statistics Summary for Jan 1 reports 1 unique lead (1 gross, 0 duplicates, 0 sold). Report Builder Customer Engagement returned "No Result" for Jan 1 — the new lead has not flowed into that report yet — so the stage counts below come from the lead's own record. The working-client list below was rebuilt Jan 1 from that record. Purple Cloud calls/texts are the Jan 1 MTD Employee Call Report, pulled Jan 1: it shows no per-person rows yet (only an "All" row with blank MTD cells), so the Activity calls/texts columns show 0 for the rows shown. Robbie Brookshier is excluded from every board table (not BLL staff).</p>
+      <p class="snapshot-note">January MTD — eLEADS pull Jan 2, 2027 (Jan 1-2): Lead Statistics Summary reports Unique 3 / Gross 5 / Duplicate 1 / Bad 1 / Sold 0; the Customer Engagement report (Lead In-Date = January 2027) holds 4 records, all created Jan 1 — 3 Active and 1 Inactive — and the stage bars below foot to those 4 records. The working-client lists below were rebuilt Jan 2 record by record from Prospects: 3 active clients. Removed this run: Andrea Wallace (Inactive / Bad Lead — a service customer with no vehicle of interest). Purple Cloud calls/texts are CARRIED FORWARD from the Jan 1 MTD pull (the Jan 2 sign-in was blocked at the emailed one-time code; the Jan 1 Employee Call Report showed no per-person rows, so the Activity calls/texts columns show 0 for the rows shown). Robbie Brookshier is excluded from every board table (not BLL staff) and held no January rows.</p>
 
       <div class="lv-collide">
         <h3>Same-Car Watch</h3>
-        <p>No same-car collisions in the January census — only one January lead so far (Rob Diaz on the new 2026 BMW X3 M50, LLB4389).</p>
+        <p>No same-car collisions in the January census — the 3 active January shoppers are on 3 different vehicles: Rob Diaz on the new 2026 BMW X3 M50 (LLB4389), Conor Ashby on the used 2024 Toyota Grand Highlander (LLB4365A), and Donnie Gaines on the used 2026 BMW X5 (SM36597A — flagged DESK SOLD on his record).</p>
       </div>
       <div class="split-grid">
         <article class="card card-pad span-12">
-          <div class="card-head"><div><span class="section-label">Leads Overview - eLEADS Pull Jan 1, 2027</span><h2 class="card-title">Leads Overview</h2></div><span class="tap">ELEADS - JAN 1</span></div>
-          <div class="lv-total">1</div>
-          <span class="metric-sub">Total leads this month — January census, eLEADS, pulled Jan 1 (Lead Statistics Summary Jan 1: Unique 1 / Gross 1). The list below shows the 1 active working client from the Jan 1 pull.</span>
+          <div class="card-head"><div><span class="section-label">Leads Overview - eLEADS Pull Jan 2, 2027</span><h2 class="card-title">Leads Overview</h2></div><span class="tap">ELEADS - JAN 2</span></div>
+          <div class="lv-total">4</div>
+          <span class="metric-sub">Total leads this month — January census, eLEADS, pulled Jan 2 (Customer Engagement, Lead In-Date = January 2027: 4 records; Lead Statistics Summary Jan 1-2: Unique 3 / Gross 5 / Duplicate 1 / Bad 1 / Sold 0). The lists below show the 3 active working clients from the Jan 2 pull.</span>
           <div class="lv-tiles">
             <div class="lv-tile"><span class="k">New BMW Leads</span><span class="v cyan">1</span></div>
             <div class="lv-tile"><span class="k">New Mercedes-Benz Leads</span><span class="v" style="color:var(--amber)">0</span></div>
             <div class="lv-tile"><span class="k">New Volvo Leads</span><span class="v" style="color:#d7e6ee">0</span></div>
-            <div class="lv-tile"><span class="k">Used Leads</span><span class="v positive">0</span></div>
+            <div class="lv-tile"><span class="k">Used Leads</span><span class="v positive">2</span></div>
           </div>
           <div class="lv-strip"><span>No vehicle pinned yet:</span><strong>0</strong></div>
-          <p class="footnote">List population is 1 active working client from the Jan 1, 2027 pull, and it foots to the census total of 1 — no January leads were closed, inactive or sold at pull time, so none were removed, and Robbie Brookshier holds no January leads. December's lists closed the month at 144 clients and are not carried into January. Tiles plus strip foot to 1.</p>
+          <p class="footnote">List population is 3 active working clients from the Jan 2, 2027 pull, and the tiles plus the strip foot to 3. The census total is 4 because it also counts Andrea Wallace, who is Inactive / Bad Lead (a service customer with no vehicle of interest) and was removed from the lists this run; no January leads are sold, and Robbie Brookshier holds no January leads.</p>
           <div class="lv-divider"></div>
-          <span class="section-label">January census — pulled Jan 1, 2027</span>
+          <span class="section-label">January census — pulled Jan 2, 2027</span>
           <div style="margin-top:10px" id="stageBars"></div>
-          <p class="footnote">Bars foot to the census total of 1 (Jan 1 pull: Lead Statistics Summary; Report Builder Customer Engagement returned "No Result" for Jan 1, so the stage is from the lead's own record — New / Active - New, no human contact completed).</p>
+          <p class="footnote">Bars foot to the census total of 4 (Jan 2 pull: Customer Engagement export, Lead In-Date = January 2027, stages from each record's current SubStatus, verified record by record in Prospects).</p>
         </article>
 
         <article class="card card-pad span-12">
-          <div class="card-head"><div><span class="section-label">Sales People</span><h2 class="card-title">WORKING CLIENTS</h2></div><span class="tap">1 ACTIVE CLIENT</span></div>
+          <div class="card-head"><div><span class="section-label">Sales People</span><h2 class="card-title">WORKING CLIENTS</h2></div><span class="tap">3 ACTIVE CLIENTS</span></div>
           <div class="lv-people" id="peopleGrid"></div>
         </article>
 
         <article class="card card-pad span-12">
           <div class="card-head"><div><span class="section-label" id="listLabel">Client List</span><h2 class="card-title" id="listTitle">Justin Henry - Client List</h2></div><span class="tap" id="listCount"></span></div>
-          <p class="metric-sub" style="font-size:13px;margin-bottom:6px">Urgent items first, then working, then non-responsive / long-term dimmed at the bottom — full customer names and next steps from the Jan 1, 2027 eLEADS pull (the one January lead's own record, cross-checked against the Jan 1 sweep notes).</p>
+          <p class="metric-sub" style="font-size:13px;margin-bottom:6px">Urgent items first, then working, then non-responsive / long-term dimmed at the bottom — full customer names and next steps from the Jan 2, 2027 eLEADS pull (each January record opened in Prospects, cross-checked against the Jan 1 and Jan 2 sweep notes).</p>
           <div id="personList"></div>
         </article>
       </div>
       </div>
-      <p class="footnote" style="margin-top:16px">Board updated Jan 1, 2027. Sources: Sales log (Google Sheets) — the Drive title search on Jan 1 found no January 2027 LUX LYN sales log and no January ID is known, so January sales start at $0 (the search gap is reported, not treated as proof the file does not exist); December closed at 24 units / $76,438 and is saved as the December final snapshot. eLEADS activity, lead census, working-client list and stage bars — Jan 1, 2027, pulled Jan 1 (Lead Statistics Summary and the lead record; Report Builder Customer Engagement returned "No Result" for Jan 1). Purple Cloud calls/texts — Jan 1 MTD, pulled Jan 1 (Employee Call Report shows no per-person rows yet; the "All" row MTD cells were blank). DealersLink inventory and Used Health Report — pulled Jan 1, 2027.</p>
+      <p class="footnote" style="margin-top:16px">Board updated Jan 2, 2027. Sources: Sales log (Google Sheets) — the January 2027 LUX LYN sales log was read directly by ID on Jan 2 (the Jan 1 Drive title search had missed it; Elias created and shared it Jan 1) and logs 0 deals, so January sales are a verified $0; December closed at 27 units / $91,494, re-verified from the December log on Jan 2, and is saved as the December final snapshot. eLEADS activity, lead census, working-client list and stage bars — Jan 1-2, 2027, pulled Jan 2 (User Performance report, Lead Statistics Summary, Customer Engagement export, and each record in Prospects). Purple Cloud calls/texts — Jan 1 MTD, pulled Jan 1, CARRIED FORWARD: the Jan 2 sign-in was blocked at the emailed one-time code, and the Jan 1 Employee Call Report showed no per-person rows. DealersLink inventory and Used Health Report — pulled Jan 2, 2027.</p>
     </section>
 
     <section id="snapshot" class="view" aria-label="Archived month snapshot">
@@ -843,17 +847,17 @@
     })();
   </script>
   <script>
-    /* LEADS v2 - client list - January population, Jan 1, 2027 (1 client). Stage bars labeled Jan 1, 2027. */
+    /* LEADS v2 - client list - January population, Jan 2, 2027 (3 clients). Stage bars labeled Jan 2, 2027. */
     (function(){
       function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-      var STAGE_BARS=[{"label": "New - Not Contacted", "n": 1, "color": "#ffc857"}, {"label": "Working", "n": 0, "color": "#2da8ee"}, {"label": "Manager Review", "n": 0, "color": "#ff7626"}, {"label": "Engaged", "n": 0, "color": "#39da88"}, {"label": "Negotiation", "n": 0, "color": "#f5b83d"}, {"label": "Appointment", "n": 0, "color": "#31a9f4"}, {"label": "Sold", "n": 0, "color": "#eaf2f7"}, {"label": "Inactive", "n": 0, "color": "#929bad"}];
+      var STAGE_BARS=[{"label": "New - Not Contacted", "n": 2, "color": "#ffc857"}, {"label": "Working", "n": 1, "color": "#2da8ee"}, {"label": "Manager Review", "n": 0, "color": "#ff7626"}, {"label": "Engaged", "n": 0, "color": "#39da88"}, {"label": "Negotiation", "n": 0, "color": "#f5b83d"}, {"label": "Appointment", "n": 0, "color": "#31a9f4"}, {"label": "Sold", "n": 0, "color": "#eaf2f7"}, {"label": "Inactive", "n": 1, "color": "#929bad"}];
       var maxN=100;
       document.getElementById('stageBars').innerHTML=STAGE_BARS.map(function(s){
         var w=s.n===0?0:Math.max(4,Math.round(s.n/maxN*100));
         return '<div class="lv-stage-row"><span class="nm">'+esc(s.label)+'</span><span class="lv-barwrap"><span class="lv-bar" style="display:block;width:'+w+'%;background:'+s.color+'"></span></span><span class="num">'+s.n+'</span></div>';
       }).join('');
 
-      var PEOPLE=[{"id": "justin", "name": "Justin Henry", "count": 0, "meta": "0 working clients", "groups": []}, {"id": "david", "name": "David Ripley", "count": 0, "meta": "0 working clients", "groups": []}, {"id": "pirooz", "name": "Pirooz Arabi", "count": 0, "meta": "0 working clients", "groups": []}, {"id": "isaiah", "name": "Isaiah Contreras", "count": 1, "meta": "1 working clients", "groups": [{"key": "working", "label": "New - Not Contacted", "items": [{"n": "Rob Diaz", "d": "Dealer.com Request More Info lead. ZIP 30350, Atlanta area, GA - 200+ miles out, verify location first. Vehicle of interest is a new 2026 BMW X3 M50, LLB4389. No trade. Customer asked what is the best price. Sales AI emailed a $78,020 quote and an Impel AI email/text went out Jan 1 at 12:46 AM; no customer reply logged. Email #1 and Call #1 are still open. Do-not-text flag shown. NEXT - verify location first. Get with a manager and get numbers ASAP before any price answer. Follow up by email or call only.", "b": "New"}]}]}, {"id": "tim", "name": "Tim Saunders", "count": 0, "meta": "0 working clients", "groups": []}, {"id": "unassigned", "name": "Unassigned", "count": 0, "meta": "0 working clients", "groups": []}];var grid=document.getElementById('peopleGrid');
+      var PEOPLE=[{"id": "justin", "name": "Justin Henry", "count": 0, "meta": "0 working clients", "groups": []}, {"id": "david", "name": "David Ripley", "count": 0, "meta": "0 working clients", "groups": []}, {"id": "pirooz", "name": "Pirooz Arabi", "count": 0, "meta": "0 working clients", "groups": []}, {"id": "isaiah", "name": "Isaiah Contreras", "count": 2, "meta": "2 working clients", "groups": [{"key": "working", "label": "Working", "items": [{"n": "Rob Diaz", "d": "Dealer.com Request More Info lead. ZIP 30350, Atlanta area, GA - 200+ miles out, verify location first. Vehicle of interest is a new 2026 BMW X3 M50, LLB4389. No trade. Customer texted Jan 1 at 3:09 PM: he wants the numbers and to make a deal before Jan 4th. The record shows a $71,962.71 quote; he is asking $67,000 OTD and cites competing offers at 12-15% off, including a Georgia store at 13% off; he is having second thoughts on the interior color. A do-not-text flag was shown on the record Jan 1. NEXT - verify location first. Get with a manager and get numbers ASAP. Follow up by email or call only.", "b": "Working"}]}, {"key": "new", "label": "New - Not Contacted", "items": [{"n": "Conor Ashby", "d": "Autotrader lead. From Richmond, VA 23220. Vehicle of interest is a used 2024 Toyota Grand Highlander, LLB4365A. No trade. The record price is $42,694 but the Sales AI email quoted him $41,895 - the two prices do not match. Sales AI emailed and texted Jan 1 at 8:56 PM saying availability is being confirmed; no customer reply and no advisor contact yet. NEXT - get with a manager and confirm the correct price and availability before any quote. Follow up today.", "b": "New"}]}]}, {"id": "tim", "name": "Tim Saunders", "count": 0, "meta": "0 working clients", "groups": []}, {"id": "elias", "name": "Elias David", "count": 1, "meta": "1 working clients", "groups": [{"key": "new", "label": "New - Not Contacted", "items": [{"n": "Donnie Gaines", "d": "Carfax lead. Buckhannon, WV 26201 - about 220 driving miles out, so verify the ZIP and why he is reaching out from West Virginia first. Vehicle of interest is a used 2026 BMW X5, SM36597A - the record flags the vehicle DESK SOLD (that stock sold in December). Email only - no phone on file. Customer asked if they will have a lower price. Sales AI emailed Jan 1 saying availability was being confirmed and did not mention the desk-sold flag; a Duplicate Lead Detected note is on the record. NEXT - verify location first. Get with a manager and confirm the sold status before any availability or price answer. Email him the confirmed status today.", "b": "New"}]}]}, {"id": "unassigned", "name": "Unassigned", "count": 0, "meta": "0 working clients", "groups": []}];var grid=document.getElementById('peopleGrid');
       var selected='justin';
       function renderPeople(){
         grid.innerHTML='';
@@ -899,19 +903,19 @@
         dec:{
           label:'DEC 2026 \u2014 FINAL', kicker:'WAR ROOM - DECEMBER 2026 - FINAL - MONTH CLOSED DEC 31',
           banner:'December 2026 \u2014 month-end final. This is how the month closed, not a live feed.', checkNote:'',
-          units:24,newUnits:14,usedUnits:10,total:76438,front:47250,back:29188,
-          newTotal:77609,newFront:57908,newBack:19701,usedTotal:-1170,usedFront:-10658,usedBack:9488,
-          newMake:'BMW 3 / $13,918 \u00b7 Mercedes-Benz 4 / $35,922 \u00b7 Volvo 7 / $27,768',
-          usedMake:'BMW 6 / -$2,695 \u00b7 Mercedes-Benz 1 / -$6,106 \u00b7 Volvo 1 / $2,854 \u00b7 Other 2 / $4,777',
+          units:27,newUnits:15,usedUnits:12,total:91494,front:55661,back:35833,
+          newTotal:86702,newFront:63295,newBack:23408,usedTotal:4791,usedFront:-7634,usedBack:12425,
+          newMake:'BMW 3 / $17,522 \u00b7 Mercedes-Benz 4 / $35,922 \u00b7 Volvo 8 / $33,258',
+          usedMake:'BMW 8 / $3,266 \u00b7 Mercedes-Benz 1 / -$6,106 \u00b7 Volvo 1 / $2,854 \u00b7 Other 2 / $4,777',
           makes:[
-            {name:'BMW',cls:'bmw',nu:3,ng:13918,uu:6,ug:-2695},
+            {name:'BMW',cls:'bmw',nu:3,ng:17522,uu:8,ug:3266},
             {name:'Mercedes-Benz',cls:'benz',nu:4,ng:35922,uu:1,ug:-6106},
-            {name:'Volvo',cls:'volvo',nu:7,ng:27768,uu:1,ug:2854},
+            {name:'Volvo',cls:'volvo',nu:8,ng:33258,uu:1,ug:2854},
             {name:'Other',cls:'other',nu:null,ng:null,uu:2,ug:4777}],
           sold:[
-            {n:'Pirooz Arabi',u:'10.5',g:4397,sub:'Front -$2,441.35 \u00b7 Back $6,838.23',cls:'pirooz'},
-            {n:'David Ripley',u:'9',g:46770,sub:'Front $33,583.53 \u00b7 Back $13,186.22',cls:'david'},
-            {n:'Justin Henry',u:'4.5',g:25272,sub:'Front $16,107.92 \u00b7 Back $9,163.73',cls:'justin'}],
+            {n:'Pirooz Arabi',u:'11.5',g:13325,sub:'Front $702.44 \u00b7 Back $12,622.56',cls:'pirooz'},
+            {n:'David Ripley',u:'10',g:46481,sub:'Front $35,313.53 \u00b7 Back $11,167.89',cls:'david'},
+            {n:'Justin Henry',u:'5.5',g:31687,sub:'Front $19,645.02 \u00b7 Back $12,042.43',cls:'justin'}],
           activity:[
             ['Justin Henry',7,20,22,1,220,77],['David Ripley',12,13,41,5,193,464],['Pirooz Arabi',13,19,28,7,212,318],
             ['Isaiah Contreras',0,21,37,25,246,382],['Ashton Brown',0,0,0,5,64,21],['Elias David',1,6,8,2,74,145]],
